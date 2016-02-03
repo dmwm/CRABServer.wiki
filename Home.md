@@ -26,5 +26,5 @@ are tracked as Issues with milestone **[Soon](https://github.com/dmwm/CRABServer
 ## Low priority things
 which may do as we have spare time, but may even never do
 
-are tracked as Issues with milestone [Sometimes]((https://github.com/dmwm/CRABServer/milestones/Sometimes)
+are tracked as Issues with milestone **[Sometimes](https://github.com/dmwm/CRABServer/milestones/Sometimes)**
 
