@@ -16,10 +16,9 @@
     * Unique output file names : Marco & Stefano
 
 ## Minor things
-which we want to do and will do when we have time gaps for quick fixes
-are tracked as Issues with milestone **[Soon](https://github.com/dmwm/CRABServer/milestones/Soon)**
+which we want to do and will do when we have time gaps for quick fixes. Some already assigned to specitif dates, but most are tracked as Issues with milestone **[Soon](https://github.com/dmwm/CRABServer/milestones/Soon)**
 
 ## Low priority things
-which may do as we have spare time, but may even never do
+which may do as we have spare time, but may even never do, 
 are tracked as Issues with milestone **[Sometimes](https://github.com/dmwm/CRABServer/milestones/Sometimes)**
 
