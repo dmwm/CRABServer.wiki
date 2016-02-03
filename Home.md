@@ -1,5 +1,7 @@
 # CRAB Plan for 2016
-    Covers both Server and Client
+Covers both Server and Client
+
+***
 
 ## Major things, tied to specific milestones
 * **March**
