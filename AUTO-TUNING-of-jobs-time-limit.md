@@ -4,8 +4,15 @@ But gWms uses the time limit both to kill jobs (so it is good to be conservative
 
 Solution (proposed by Brian) in two steps:
 
-1. introduce two classAds:  see #5463
+1. introduce two classAds:  see https://github.com/dmwm/CRABServer/pull/5463
 
- - EstimatedWallTimeMins - used for scheduling
- - MaxWallTimeMins - used for killing runaway jobs
+ - EstimatedWallTimeMins - used for scheduling - initially set to what user request 
+ - MaxWallTimeMins - used for killing runaway jobs - set to the same as above for Idle jobs (to be matched) and to user requested limit for other job statuses (i.e. running jobs)
+
+2. introduce a mechanism to automatically tune EstimatedWallTimeMins based on the time it actually takes for jobs to run, using same trick as production:
+  - gwmsmon provides running time percentiles for a task
+  - a python script gets the new EstimatedWallTimeMins
+  - JobRouter in the schedd uses that script to set the classAds for idle jobs. JobRouter scales much better than condor_qedit to massive classAd changing
+
+
 
