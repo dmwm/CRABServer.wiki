@@ -5,6 +5,7 @@ But gWms uses the time limit both to kill jobs (so it is good to be conservative
 Solution (proposed by Brian) in two steps:
 
 1. introduce two classAds:  see #5463
- EstimatedWallTimeMins - used for scheduling
- MaxWallTimeMins - used for killing runaway jobs
+
+ - EstimatedWallTimeMins - used for scheduling
+ - MaxWallTimeMins - used for killing runaway jobs
 
