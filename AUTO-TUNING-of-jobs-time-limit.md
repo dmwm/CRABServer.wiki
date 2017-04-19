@@ -41,3 +41,5 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
  Note:  There, Unified pre-computes the final number - "go_condor.py" is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
 
 
+
+***
