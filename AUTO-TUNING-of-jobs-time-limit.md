@@ -14,5 +14,16 @@ Solution (proposed by Brian) in two steps:
   - a python script gets the new EstimatedWallTimeMins
   - JobRouter in the schedd uses that script to set the classAds for idle jobs. JobRouter scales much better than condor_qedit to massive classAd changing
 
+As of April 19, Justas has done the work in gwmsmon
+
+Work to do is tracked in:
+ - put here pointers to git issues and/or Jira issues as proper
+
+
+REFERENCES:
+
+ - gwmsmon API to use: `https://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/(user)/(task)`
+
+ - gwmsmon : https://github.com/juztas/gwmsmon
 
 
