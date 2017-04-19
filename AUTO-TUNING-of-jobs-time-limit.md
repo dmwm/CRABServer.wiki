@@ -24,6 +24,8 @@ Work to do is tracked in:
 
 REFERENCES:
 
+ - original mail thread: https://github.com/dmwm/CRABServer/files/938902/AutoTuningMails.pdf
+
  - [1] gwmsmon API to use: `http://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/<user>/<task>` works from CERN LAN. Outside CERN need to use `https` and SSO
     - example:
 ```https://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/smitra/170411_132805:smitra_crab_DYJets
