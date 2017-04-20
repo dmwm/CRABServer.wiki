@@ -30,7 +30,8 @@ REFERENCES:
 
  - [1] gwmsmon API to use: `http://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/<user>/<task>` works from CERN LAN. Outside CERN need to use `https` and SSO
     - example:
-```https://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/smitra/170411_132805:smitra_crab_DYJets
+```
+https://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/smitra/170411_132805:smitra_crab_DYJets
 
 which returns a json file
 {"hits": {"hits": [], "total": 263, "max_score": 0.0}, "_shards": {"successful": 31, "failed": 0, "total": 31}, "took": 40, "aggregations": {"2": {"values": {"5.0": 6.5436111111111126, "25.0": 11.444305555555555, "1.0": 3.5115222222222222, "95.0": 19.811305555555556, "75.0": 16.773194444444446, "99.0": 20.513038888888889, "50.0": 13.365277777777777}}}, "timed_out": false}
