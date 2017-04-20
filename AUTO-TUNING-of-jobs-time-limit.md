@@ -1,8 +1,8 @@
-Problem:
+**Problem**:
 most jobs have a very long time limit, because users either do not put anything (and so use default of 24h) or set a convervative limit that can make all jobs in the task succeed.
 But gWms uses the time limit both to kill jobs (so it is good to be conservative) and to schedule. Using long time for scheduling makes it impossible to fit jobs in the tail of existing pilots, leading to pilot churn and/or underutilization of partially used multicore pilots.
 
-Solution (proposed by Brian) in two steps:
+**Solution** (proposed by Brian) in two steps:
 
 1. Introduce two ClassAds attributes (see https://github.com/dmwm/CRABServer/pull/5463 for implementation):
 
@@ -23,13 +23,20 @@ As of April 19, Justas has done the work in gwmsmon [1]
 Work to do is tracked in:
  - put here pointers to git issues and/or Jira issues as proper
 
+***
 
-REFERENCES:
+**QUESTIONS**:
+1. * how do we deal with jobs which run into time limit ? Do we resubmit in post-job with `limit *= 1.5` until we hit 48h ? see https://hypernews.cern.ch/HyperNews/CMS/get/crabDevelopment/2617/1/1.html
+1. * what happens to jobs killed by pilot reaching end of life before payload does ?
+
+***
+
+**REFERENCES**:
 
  - original mail thread: https://github.com/dmwm/CRABServer/files/938902/AutoTuningMails.pdf
 
  - [1] gwmsmon API to use: `http://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/<user>/<task>` works from CERN LAN. Outside CERN need to use `https` and SSO
-    - example:
+ - example:
 ```
 https://cms-gwmsmon.cern.ch/analysisview/json/historynew/percentileruntime720/smitra/170411_132805:smitra_crab_DYJets
 
@@ -45,6 +52,8 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
  - how this is done in production: https://github.com/CMSCompOps/WmAgentScripts/blob/master/Unified/go_condor.py#L168
  Note:  There, Unified pre-computes the final number - `go_condor.py` is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
 
+  - job router used in production is `here` **fill link !** 
 
+  - job router for CRAB schedd's is `here` **fill link !** 
 
 ***
