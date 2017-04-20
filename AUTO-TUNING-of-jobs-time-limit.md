@@ -4,17 +4,19 @@ But gWms uses the time limit both to kill jobs (so it is good to be conservative
 
 Solution (proposed by Brian) in two steps:
 
-1. introduce two classAds:  see https://github.com/dmwm/CRABServer/pull/5463
+1. Introduce two ClassAds attributes (see https://github.com/dmwm/CRABServer/pull/5463 for implementation):
 
- - EstimatedWallTimeMins - used for scheduling - initially set to what user request 
- - MaxWallTimeMins - used for killing runaway jobs - set to the same as above for Idle jobs (to be matched) and to user requested limit for other job statuses (i.e. running jobs)
+   - `EstimatedWallTimeMins`: Used for matchmaking of jobs within HTCondor.  This is initially set to the wall time requested by the user.
+   - `MaxWallTimeMins`: If the job is idle (to be matched), evaluates to the value of `EstimatedWallTimeMins`.  Otherwise, used by the `condor_schedd` for killing jobs that have gone over the runtime limit and set to the user-requested limit (in CRAB, this defaults to 20 hours).
 
-2. introduce a mechanism to automatically tune EstimatedWallTimeMins based on the time it actually takes for jobs to run, using same trick as production:
-  - gwmsmon provides running time percentiles for a task
-  - a python script gets the new EstimatedWallTimeMins as follows :
-     - If less than 20 jobs have finished, do nothing!
-     - If at least 20 jobs have finished, take the 95th percentile and set estimated run time as min(95th percentile, user-provided runtime).
-  - JobRouter in the schedd uses that script to set the classAds for idle jobs. JobRouter scales much better than condor_qedit to massive classAd changing
+2. Introduce a mechanism (based on the existing work for WMAgent) to automatically tune `EstimatedWallTimeMins` based on the time it actually takes for jobs to run:
+   - `gwmsmon` provides running time percentiles for a task.
+   - a python script calculates the new `EstimatedWallTimeMins` as follows:
+      - If less than 20 jobs have finished - or the `gwmsmon` query results in errors - do nothing!
+      - If at least 20 jobs have finished, take the 95th percentile of the runtime for completed jobs; set estimated run time as `min(95th percentile, user-provided runtime)`.
+   - This python script will provide a new configuration for the JobRouter running on the CRAB3 schedd.  The route will update the ClassAds for idle jobs
+      - JobRouter scales much better than a cronjob performing `condor_qedit` for CRAB3 jobs.
+   - In order to preserve a single autocluster per task, all jobs in a CRAB3 task will get the same value of `EstimatedWallTimeMins`.
 
 As of April 19, Justas has done the work in gwmsmon [1]
 
@@ -40,7 +42,7 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
  - gwmsmon : https://github.com/juztas/gwmsmon
 
  - how this is done in production: https://github.com/CMSCompOps/WmAgentScripts/blob/master/Unified/go_condor.py#L168
- Note:  There, Unified pre-computes the final number - "go_condor.py" is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
+ Note:  There, Unified pre-computes the final number - `go_condor.py` is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
 
 
 
