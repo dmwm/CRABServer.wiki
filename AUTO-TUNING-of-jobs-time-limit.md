@@ -26,8 +26,8 @@ Work to do is tracked in:
 ***
 
 **QUESTIONS**:
-1. * how do we deal with jobs which run into time limit ? Do we resubmit in post-job with `limit *= 1.5` until we hit 48h ? see https://hypernews.cern.ch/HyperNews/CMS/get/crabDevelopment/2617/1/1.html
-1. * what happens to jobs killed by pilot reaching end of life before payload does ?
+1. how do we deal with jobs which run into time limit ? Do we resubmit in post-job with `limit *= 1.5` until we hit 48h ? see https://hypernews.cern.ch/HyperNews/CMS/get/crabDevelopment/2617/1/1.html
+1. what happens to jobs killed by pilot reaching end of life before payload does ?
 
 ***
 
