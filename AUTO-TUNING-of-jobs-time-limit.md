@@ -54,6 +54,6 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
 
   - job router used in production is `here` **fill link !** 
 
-  - job router for CRAB schedd's is `here` **fill link !** 
+  - job router for CRAB schedd's is `here` https://gitlab.cern.ch:8443/ai/it-puppet-hostgroup-vocmsglidein/blob/master/code/templates/modules/condor/90_cmslpc_jobrouter.config 
 
 ***
