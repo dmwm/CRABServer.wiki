@@ -52,7 +52,27 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
  - how this is done in production: https://github.com/CMSCompOps/WmAgentScripts/blob/master/Unified/go_condor.py#L168
  Note:  There, Unified pre-computes the final number - `go_condor.py` is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
 
- - Unified prepares this configuration for go_condor.py to use: https://cmst2.web.cern.ch/cmst2/unified/equalizor.json 
+ - Unified prepares this configuration for `go_condor.py` to use: https://cmst2.web.cern.ch/cmst2/unified/equalizor.json 
+
+ - example of output JR rule from `go_condor.py`:
+```
+    [
+        Name = "Set timing requirement to 105";
+        set_HasBeenRouted = false;
+        set_HasBeenTimingTuned = true;
+        GridResource = "condor localhost localhost";
+        Requirements = member(target.WMAgent_SubTaskName,
+           {
+              "/pdmvserv_task_TSG-PhaseIISpring17GS-00002__v1_T_170419_164853_2948/TSG-PhaseIISpring17GS-00002_0"
+           }) && ( target.HasBeenTimingTuned isnt true ) && ( target.MaxWallTimeMins <= 105 );
+        set_OriginalMaxWallTimeMins = 105;
+        TimeTasknames =
+           {
+              "/pdmvserv_task_TSG-PhaseIISpring17GS-00002__v1_T_170419_164853_2948/TSG-PhaseIISpring17GS-00002_0"
+           };
+        TargetUniverse = 5
+    ] 
+```
 
   - job router used in production is: https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtcondor/blob/qa/code/templates/configs/90_prod_overflow.config  and it used the `go_condor.py` indicated above
 
