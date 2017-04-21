@@ -52,6 +52,8 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
  - how this is done in production: https://github.com/CMSCompOps/WmAgentScripts/blob/master/Unified/go_condor.py#L168
  Note:  There, Unified pre-computes the final number - `go_condor.py` is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
 
+ - Unified prepares this configuration for go_condor.py to use: https://cmst2.web.cern.ch/cmst2/unified/equalizor.json 
+
   - job router used in production is `here` **fill link !** 
 
   - job router for CRAB schedd's is `here` https://gitlab.cern.ch:8443/ai/it-puppet-hostgroup-vocmsglidein/blob/master/code/templates/modules/condor/90_cmslpc_jobrouter.config 
