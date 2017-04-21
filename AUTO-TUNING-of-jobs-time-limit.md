@@ -54,8 +54,9 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
 
  - Unified prepares this configuration for go_condor.py to use: https://cmst2.web.cern.ch/cmst2/unified/equalizor.json 
 
-  - job router used in production is `here` **fill link !** 
+  - job router used in production is: https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtcondor/blob/qa/code/templates/configs/90_prod_overflow.config  and it used the `go_condor.py` indicated above
 
-  - job router for CRAB schedd's is `here` https://gitlab.cern.ch:8443/ai/it-puppet-hostgroup-vocmsglidein/blob/master/code/templates/modules/condor/90_cmslpc_jobrouter.config 
+  - job router for CRAB schedd's is:  https://gitlab.cern.ch:8443/ai/it-puppet-hostgroup-vocmsglidein/blob/master/code/templates/modules/condor/90_cmslpc_jobrouter.config 
+or, in new schema, in:  https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtcondor/blob/qa/code/templates/configs/90_cmslpc_jobrouter.config which currently uses https://gitlab.cern.ch/CMSSI/SubmissionInfrastructureScripts/blob/master/CMSLPCRoute.py
 
 ***
