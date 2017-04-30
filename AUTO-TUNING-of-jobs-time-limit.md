@@ -21,7 +21,7 @@ But gWms uses the time limit both to kill jobs (so it is good to be conservative
 As of April 19, Justas has done the work in gwmsmon [1]
 
 Work to do is tracked in:
- - put here pointers to git issues and/or Jira issues as proper
+ - https://its.cern.ch/jira/projects/CMSANOPS/issues/CMSANOPS-24
 
 ***
 
