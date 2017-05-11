@@ -22,6 +22,7 @@ As of April 19, Justas has done the work in gwmsmon [1]
 
 Work to do is tracked in:
  - https://its.cern.ch/jira/projects/CMSANOPS/issues/CMSANOPS-24
+
 The links to the source:
  - https://gitlab.cern.ch/CMSSI/SubmissionInfrastructureScripts/blob/crabdev/JobAutoTuner.py
  - https://gitlab.cern.ch/CMSSI/SubmissionInfrastructureScripts/blob/crabdev/JobTimeTuner.py
