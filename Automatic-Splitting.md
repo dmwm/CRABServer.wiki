@@ -1,9 +1,7 @@
-# Automatic Splitting
+# Concept of 2016
 
-## Concept of 2016
+# Implementation of 2017
 
-## Implementation of 2017
+# Configuration Parameters for the TaskWorker
 
-## Configuration Parameters for the TaskWorker
-
-## User-side Configuration Parameters
+# User-side Configuration Parameters
