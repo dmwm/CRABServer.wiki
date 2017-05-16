@@ -15,6 +15,8 @@ Main targets of this implementation:
 
 # Implementation of 2017
 
+![CRAB automatic splitting redone](https://github.com/matz-e/crab-diagrams/blob/master/flow_revamp.png)
+
 # Configuration Parameters for the TaskWorker
 
 # User-side Configuration Parameters
