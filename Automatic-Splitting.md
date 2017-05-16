@@ -1,9 +1,11 @@
 # Concept of 2016
 
 Adding automatic splitting started with the processing flow of a task in CRAB3 that is common to all splitting mechanisms so far:
+
 ![CRAB processing flow](https://github.com/matz-e/crab-diagrams/blob/master/flow_crab.png)
 
 The part on the schedd was replaced by a DAG with a single probe job, which has an unfilled SubDAG specified as child node.  When the splitting probe finishes, the PostJob of the probe reads the framework job report, calculates the event throughput and uses EventAwareLumiBased splitting to split the task into jobs that are estimated to take a user-specified amount of time:
+
 ![CRAB single probe flow](https://github.com/matz-e/crab-diagrams/blob/master/flow_probe.png)
 
 With *optional* tail jobs, splitting adds a 50% buffer to the timing estimate when splitting the task and configures `cmsRun` to stop processing new luminosity sections after the user-specified amount of runtime has passed.  Each processing job has a child SubDAG for tail jobs, which is filled by its PostJob, akin to how the probe, but with only the unprocessed luminosity sections taken into account for the splitting.
@@ -15,7 +17,16 @@ Main targets of this implementation:
 
 # Implementation of 2017
 
+Problems of the 2016 setup:
+
+* Only one probe job gives bad splitting estimates for jobs that skim a lot or on data with inhomogeneous events.
+* One tail DAG per processing job increases the load on the schedd in a very unreasonable fashion since each DAG requires 16 MB of memory.
+
+Plan to increase the number of probes to 5 and add only a small number <5 of tail DAGs:
+
 ![CRAB automatic splitting redone](https://github.com/matz-e/crab-diagrams/blob/master/flow_revamp.png)
+
+Here, the tail DAGs are equivalent what is run so far with DAGMan: a bag of jobs, each with a pre- and postjob.  For the other probe DAG, in addition to the bag of probe job, there is one SubDAG, with a prejob that defers until all probe jobs have run, and then runs the splitting on the dataset and fills the main processing DAG.  In the main processing DAG, several similar steps are chained together: a first tail DAG is filled when, e.g., 50% of the processing jobs have run.  It has a "child" tail DAG, for which the prejob defers execution until all processing jobs have run.
 
 # Configuration Parameters for the TaskWorker
 
