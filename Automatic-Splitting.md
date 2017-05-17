@@ -1,3 +1,9 @@
+To reduce undue load on the scheduler of CRAB3, user splitting should be improved by having CRAB3 split tasks into jobs taking only a single user parameter into account: the desired runtime.  For this purpose, task processing is going to be split into three stages, each corresponding to one or more HTCondor DAGs:
+
+1. A **probe** stage, where one or several splitting probes are used to estimate the event throughput of the user-provided `pset` and arguments.
+2. Next is the **processing** stage, or **conventional** stage for all old splitting modes.  Here, all jobs will process the dataset based on the splitting determined by the probe(s).
+3. With a strict runtime limit enforced by *CMSSW*, the jobs of the *processing* stage are going to sometimes not finish processing in time and produce incomplete output.  To fully process a dataset, the **tail** stage analyses the FWJRs of the *processing* jobs and submits shorter tail jobs to finish the processing of the dataset.  
+
 # Concept of 2016
 
 Adding automatic splitting started with the processing flow of a task in CRAB3 that is common to all splitting mechanisms so far:
