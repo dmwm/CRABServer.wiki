@@ -30,4 +30,14 @@ Here, the tail DAGs are equivalent what is run so far with DAGMan: a bag of jobs
 
 # Configuration Parameters for the TaskWorker
 
+The following lists the parameters for automatic splitting that are used in the code with their default values:
+```python
+config.TaskWorker.minAutomaticRuntime = 3 * 60 ** 2
+config.TaskWorker.numAutomaticProbes = 5
+config.TaskWorker.minAutomaticTailSize = 100
+config.TaskWorker.minAutomaticTailTriggers = [50, 80, 100]
+```
+The minimum runtime for a job is considered 3 hours, as per `minAutomaticRuntime`.  The number of splitting probe jobs is controlled by `numAutomaticProbes`.
+For tail jobs, if less than `minAutomaticTailSize` processing jobs are present, one tail DAG will be created.  Otherwise, `minAutomaticTailTriggers` lists the percentages of completed processing jobs that trigger the creation of a tail DAG.  With the above, when 50% of the processing jobs have completed, the first tail DAG will start, the next at 80%, and the final at 100%.
+
 # User-side Configuration Parameters
