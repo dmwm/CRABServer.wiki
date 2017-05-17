@@ -34,6 +34,12 @@ Plan to increase the number of probes to 5 and add only a small number <5 of tai
 
 Here, the tail DAGs are equivalent what is run so far with DAGMan: a bag of jobs, each with a pre- and postjob.  For the other probe DAG, in addition to the bag of probe job, there is one SubDAG, with a prejob that defers until all probe jobs have run, and then runs the splitting on the dataset and fills the main processing DAG.  In the main processing DAG, several similar steps are chained together: a first tail DAG is filled when, e.g., 50% of the processing jobs have run.  It has a "child" tail DAG, for which the prejob defers execution until all processing jobs have run.
 
+## Naming Conventions
+
+1. For the **probe** stage, probe jobs have a job id of the form `0-[1-9]+`, and are submitted by a DAG named `RunJobs.dag`.
+2. In the **processing** stage, jobs have ids `[1-9][0-9]+`, and are contained in `RunJobs0.dag`.
+3. Finally, for every **tail** process (numbered *n*, *n*>0), job ids are <code><i>n</i>-[1-9][0-9]+</code>, and are in <code>RunJobs<i>n</i>.dag</code>.
+
 # Configuration Parameters for the TaskWorker
 
 The following lists the parameters for automatic splitting that are used in the code with their default values:
