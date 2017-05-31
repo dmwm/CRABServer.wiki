@@ -52,4 +52,12 @@ config.TaskWorker.minAutomaticTailTriggers = [50, 80, 100]
 The minimum runtime for a job is considered 3 hours, as per `minAutomaticRuntime`.  The number of splitting probe jobs is controlled by `numAutomaticProbes`.
 For tail jobs, if less than `minAutomaticTailSize` processing jobs are present, one tail DAG will be created.  Otherwise, `minAutomaticTailTriggers` lists the percentages of completed processing jobs that trigger the creation of a tail DAG.  With the above, when 50% of the processing jobs have completed, the first tail DAG will start, the next at 80%, and the final at 100%.
 
+Timing of the probe and tail jobs can be controlled via
+```python
+config.TaskWorker.automaticProbeRuntime = 15 * 60
+config.TaskWorker.automaticTailRuntimeMinimum = 45 * 60
+config.TaskWorker.automaticTailRuntimeFraction = 0.2
+```
+The default runtime for the probes is 15 minutes, and either 20% of the user-set processing runtime or 45 minutes for the tails, whichever is longer.
+
 # User-side Configuration Parameters
