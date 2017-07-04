@@ -9,7 +9,7 @@ Code references:
     keepOnlyDisk can be renamed and return both disk and tape locations
 * If only tape locations are present change the task status using some comde similar to the DagmanSubmitter one: https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DagmanSubmitter.py#L422-L428
 
-1.1 Maybe we don't want to stage all the dataset but only some that are good. This can be controlled via a list of regular expression that are configured in a TaskWorker parameter (and maybe even downloaded from a file)
+PS Maybe we don't want to stage all the dataset but only some that are good. This can be controlled via a list of regular expression that are configured in a TaskWorker parameter (and maybe even downloaded from a file)
 
 Code references:
 * The download of the file can be performed using https://github.com/dmwm/CRABClient/blob/master/src/python/CRABClient/UserUtilities.py#L148 and it can be part of the TaskWorker configuration file (e.g.: self.TaskWorker.allowedStagetDataset=getDataFromURL("http://someurl"))
