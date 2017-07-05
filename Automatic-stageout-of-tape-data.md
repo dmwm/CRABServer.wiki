@@ -31,7 +31,7 @@ Code references:
 3. TaskWorker itself will query the above API in a recurring action. It will iterate over the list of dataset and it will look for dataset disk location. If any disk location is found for that dataset it will put the task back to NEW so that the TaskWorker will submit the task.
 
 Some footnotes:
-* User will need to perform a periodic crab status. Otherwise his proxy might expire and he won't be able to submit the task again.
+* User will need to perform a periodic crab status. Otherwise his proxy might expire and he won't be able to submit the task again. **NOTEBYSB** maybe "he will need to submit the task again" ? We need to make sure that expired proxy lead to clear error message, that's all.
 * We should put a lifetime for tasks in STAGING
-* We should use blocks and not ds and we should do this after the splitting to take into account the lumi mask
-* We should wait for all the blocks before releasing the task
+* We should use blocks and not ds and we should do this after the splitting to take into account the lumi mask **NOTEBYSB** we should start with full datasets, that will address use cases from ECOM17 like AOD, miniAOD etc. But in general for things like RAW we should support staging of only a few blocks of a dataset, this could be dealt with using run ranges and/or lumimask.
+* We should wait for all the blocks before releasing the task **NOTEBYSB** "all the blocks needed by that task"
