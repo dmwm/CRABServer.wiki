@@ -7,12 +7,14 @@ See presentations from Dynamo and CRAB at Fall 2017 C&O week:
 
 After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with a design:
 
-1.  We request staging by list of blocks (in the same dataset)
+1. CRAB will initiate the staging request and write-to/read-from Dynamo REST.
+1. Dynamo will not actively try to communicate with CRAB
 
-1. * 2. Which credential can CRAB use to write to Registry
-1. *    1. Same as for SiteDB and CMSWEB
-1. * 1. How should we handle REST failures if any 
-1. *    1. Retry up to 5 time with exponential backoff
+1.  We request staging by list of blocks (in the same dataset)
+   * note: Dynamo can accept also blocks from different datasets, but as long as CRAB takes only one input dataset this will not happen
+
+1. CRAB TaskWorker will communciate with Dynamo via REST using the same DN it uses for CMSWEB
+   *    Retry up to 5 time with exponential backoff
 1. * 1. We want a handshake from Dynamo
 1. *    1. OK I will stage + Request ID for polling
 1. *    2. NO I can(will) not stage + Reason
