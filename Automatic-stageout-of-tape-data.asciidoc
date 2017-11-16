@@ -21,23 +21,23 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
    *    Retry up to 5 time with exponential backoff
 
 1. Dynamo will reply with one of two messages
-   1. OK I will stage + requestID for checking status
-   2. NO I can(will) not stage + Reason (as a string)
+   * 1. OK I will stage + requestID for checking status
+   * 2. NO I can(will) not stage + Reason (as a string)
 
 1. if OK CRAB will store the requestID in the TaskDB 
 
 1. CRAB will poll for progress using the requestID
-   1. Typically once or twice/day
+   * Typically once or twice/day
 1. Dynamo will answer the status request in one of three ways:
-   1. Request in progress (possibly a message string can be sent)
-   1. Request fully staged
-   1. Can not do it / Failed + Reason
+   * 1. Request in progress (possibly a message string can be sent)
+   * 2. Request fully staged
+   * 3. Can not do it / Failed + Reason
 
 1. if staged, CRAB stop bugging Dynamo about this block/dataset and turn the CRAB task into a normal one
 
 1. Need a way for CRAB to cancel a pending request
-   1. Kill reques ID…
-   2. Dynamo will say OK, or we try again
+   * 1. Kill reques ID…
+   * 2. Dynamo will say OK, or we try again
 
 Dynamo will say OK, or we try again
 
