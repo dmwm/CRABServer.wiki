@@ -1,4 +1,4 @@
-### Automatic stageout of tape data
+= Automatic stageout of tape data
 
 The idea is to allow users to access data on tape. Once the user submit a task we put it in the STAGING state. DDM then queries for dataset to be staged out from tape, and once the dataset is available we automatically resume the user's task submitting the jobs.
 
@@ -7,44 +7,47 @@ See presentations from Dynamo and CRAB at Fall 2017 C&O week:
 
 After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with a design:
 
-= Design principles
+== Design principles
 1. CRAB will initiate the staging request and write-to/read-from Dynamo REST.
 1. Dynamo will not actively try to communicate with CRAB
-1. Dynamo will be in charge of enforcing policies to avoid unreasonable/unhealthy stageout requests, to prioritize between user and Production stageout requests etc.
+1. Dynamo will be in charge of defining and enforcing policies to avoid unreasonable/unhealthy stageout requests, to prioritize between user and Production stageout requests etc.
    * CRAB will pass along user requests as they come and pass back to users Dynamo's reply
 
-= Communication Protocol
+== Communication Protocol
 1.  We request staging by list of blocks (in the same dataset)
    * note: Dynamo can accept also blocks from different datasets, but as long as CRAB takes only one input dataset this will not happen
 
 1. CRAB TaskWorker will communciate with Dynamo via REST using the same DN it uses for CMSWEB
    *    Retry up to 5 time with exponential backoff
 
-1. Dynamo will reply with one of two messages
+1. Dynamo will reply with one of two messages 
    * 1. OK I will stage + requestID for checking status
    * 2. NO I can(will) not stage + Reason (as a string)
 
 1. if OK CRAB will store the requestID in the TaskDB 
+   * if request can not be posted after a certain number of retried, CRAB will appropriately mark the task in the TaskDB and try again after some time (1 day?) and/or after some time fail the submission request
 
 1. CRAB will poll for progress using the requestID
-   * Typically once or twice/day
+   * Typically once or twice per day
 1. Dynamo will answer the status request in one of three ways:
-   * 1. Request in progress (possibly a message string can be sent)
+   * 1. Request in progress (possibly a message string can be sent to report progress of ETA)
    * 2. Request fully staged
-   * 3. Can not do it / Failed + Reason
+   * 3. Can not do it / Failed / Will not do it + Reason (T1 flooded, tape burnt ...)
 
-1. if staged, CRAB stop bugging Dynamo about this block/dataset and turn the CRAB task into a normal one
+1. if staged, CRAB stop bugging Dynamo about this block/dataset and restart processing the task as if it were a fresh submission
 
-1. Need a way for CRAB to cancel a pending request
-   * 1. Kill reques ID…
-   * 2. Dynamo will say OK, or we try again
+1. There will be a way for CRAB to cancel a pending request in case the user kills the task or CRAB decides to time out (e.g. user proxy is going to expire and we can't keep promising that we will do it)
 
-Dynamo will say OK, or we try again
-
-
+   * 1. CRAB writes to Dyname REST with requestID
+   * 2. Dynamo will say OK
+   * 3. if request kill can not be posted after a certain number of retried, CRAB will appropriately mark the task in the TaskDB and try again after some time (1 day?) and/or after some time give up. The risk in giving up is that Dyname comes back to life and stage out data that nobody wants anymore. Not a disaster, but unpleasant.
 
 
-More in details:
+1. generally speaking CRAB needs to be prepared for Dynamo to fail even after all retries
+
+
+
+== Details for CRAB implementation :
 
 1. In the DBS data discovery step the TaskWorker will detect that a dataset is only present in some TAPE locations, and instead of failing the task as we do now it will put the task in a state called STAGING.
 
