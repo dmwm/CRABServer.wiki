@@ -3,7 +3,8 @@
 The idea is to allow users to access data on tape. Once the user submit a task we put it in the STAGING state. DDM then queries for dataset to be staged out from tape, and once the dataset is available we automatically resume the user's task submitting the jobs.
 
 See presentations from Dynamo and CRAB at Fall 2017 C&O week:
-
+https://indico.cern.ch/event/625239/contributions/2784878/attachments/1558824/2453525/dynamo.pdf
+https://indico.cern.ch/event/625239/contributions/2784723/attachments/1557710/2450530/CRAB_Recent_developments.pdf
 
 After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with a design:
 
@@ -47,7 +48,7 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
 
 
 
-== Details for CRAB implementation :
+== Details for CRAB implementation *beware, obsolete, needs updating*
 
 1. In the DBS data discovery step the TaskWorker will detect that a dataset is only present in some TAPE locations, and instead of failing the task as we do now it will put the task in a state called STAGING.
 
