@@ -63,6 +63,8 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
     {"taskname" : "taskname7", "dynamo_id" : "zzz"}
 We need to figure out where to add this query (which resource)?
 
+4. There will be other states bsides STAGING, like: STAGEFAILED, STAGEDONE we will also need to store the reason string from Dynamo (failed, refused, timedout...). AS states go, can consolidate all non-OK termination into STAGEFAILED (maybe) but reason is important.
+
 3. TaskWorker itself will query the above API in a recurring action. It will iterate over the list of tasks and poll dynamo. If any request is finished task back to NEW so that the TaskWorker will submit the task.
 
 Some footnotes:
