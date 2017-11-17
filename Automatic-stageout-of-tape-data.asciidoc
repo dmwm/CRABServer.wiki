@@ -73,3 +73,6 @@ Some footnotes:
 
    * User will need to perform a periodic crab status. Otherwise his proxy might expire and he won't be able to submit the task again.  We need to make sure that expired proxy lead to clear error message.
    * We should put a lifetime for tasks in STAGING
+
+== List of github issues (reference for implementation, replace above section)
+https://github.com/dmwm/CRABServer/issues?q=is%3Aopen+is%3Aissue+label%3A%22DATA+RECALL%22
