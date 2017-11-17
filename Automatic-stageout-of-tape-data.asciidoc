@@ -58,16 +58,18 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
    * If only tape locations are present then change the task status using some comde similar to the DagmanSubmitter one: https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DagmanSubmitter.py#L422-L428 . Then contact Dynamo with a POST(?) possibly using https://github.com/dmwm/CRABServer/blob/master/src/python/RESTInteractions.py (it has retries in case of failure with exponential backoff already). We need to add a column to the task db to store the Dynamo request. It can be empty at task submission and can be filled with some code similar to https://github.com/dmwm/CRABServer/blob/master/src/python/CRABInterface/RESTTask.py#L245
 
 
-2. CRABServer will provide an API to return all the tasks that are in STAGING state and all the associated dynamo id. The format will be a json, and it will be a list of dictionaries, where each of those dictionary contains the taskname and the dataset. Taskname will be unique, but more than one taskname can access the same dataset, e.g.: {"taskname" : "taskname1", "dynamo_id" : "xxx"},
+2. CRABServer will provide an API to return all the tasks that are in a given TAPERECALL state and all the associated dynamo id. The format will be a json, and it will be a list of dictionaries, where each of those dictionary contains the taskname and the dataset. Taskname will be unique, but more than one taskname can access the same dataset, e.g.: {"taskname" : "taskname1", "dynamo_id" : "xxx"},
     {"taskname" : "taskname3", "dynamo_id" : "yyyy"},
     {"taskname" : "taskname7", "dynamo_id" : "zzz"}
 We need to figure out where to add this query (which resource)?
 
-4. There will be other states bsides STAGING, like: STAGEFAILED, STAGEDONE we will also need to store the reason string from Dynamo (failed, refused, timedout...). AS states go, can consolidate all non-OK termination into STAGEFAILED (maybe) but reason is important.
+3. There will be other states besides STAGING, like: STAGEFAILED, STAGEDONE we will also need to store the reason string from Dynamo (failed, refused, timedout...). AS states go, can consolidate all non-OK termination into STAGEFAILED (maybe) but reason is important.
 
-3. TaskWorker itself will query the above API in a recurring action. It will iterate over the list of tasks and poll dynamo. If any request is finished task back to NEW so that the TaskWorker will submit the task.
+   * We need a way to handle the case where Dyname can't take the initial staging request. One possibility is to fail submission with a clean message telling user to try later. The other is to store the request and try again during TW recurring action, which implies a new status: STAGENEEDED
+
+4. TaskWorker itself will query the above API in a recurring action. It will iterate over the list of tasks and poll dynamo. If any request is finished task back to NEW so that the TaskWorker will submit the task.
 
 Some footnotes:
 
-   * User will need to perform a periodic crab status. Otherwise his proxy might expire and he won't be able to submit the task again. **NOTEBYSB** maybe "he will need to submit the task again" ? We need to make sure that expired proxy lead to clear error message, that's all.
+   * User will need to perform a periodic crab status. Otherwise his proxy might expire and he won't be able to submit the task again.  We need to make sure that expired proxy lead to clear error message.
    * We should put a lifetime for tasks in STAGING
