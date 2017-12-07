@@ -90,6 +90,8 @@ Notice the `config.Data.splitting = 'Automatic'` parameter and `config.Data.unit
 
 # FAQ
 
+## Configuration
+
 What should I do if I get the following error:
 
 ```
@@ -97,3 +99,13 @@ Minimum runtime requirement for automatic splitting is 600 seconds.
 ```
 
 Please change the `config.Data.unitsPerJob` in your client configuration. The parameter represents the number of seconds the jobs will run and needs to be at least 600 (seconds)
+
+## Processing
+
+### Why can't I resubmit failed jobs?
+
+The data from failed jobs are reprocessed by tail jobs. For bookkeeping reasons, it is not possible to resubmit any job whose id consists of a number only. Tail jobs, e.g., a job with an id `1-3` or `3-2`, can be resubmitted.
+
+### How can I limit how much of a dataset is processed?
+
+The most unambiguous way to do so currently is to specify a `LumiList` using the desired luminosity sections to be processed or using the `runRange` parameter.
