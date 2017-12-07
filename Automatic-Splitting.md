@@ -86,7 +86,7 @@ config.section_("Site")
 config.Site.storageSite = 'T2_IT_Legnaro'
 ```
 
-Notice the `config.Data.splitting = 'Automatic'` parameter and `config.Data.unitsPerJob = 600` that indicates the amount of seconds your job will last.
+Notice the `config.Data.splitting = 'Automatic'` parameter and `config.Data.unitsPerJob = 600` that indicates the amount of seconds your job will last (`unitsPerJob` is optional).
 
 # FAQ
 
