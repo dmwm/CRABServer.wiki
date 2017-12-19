@@ -1,3 +1,9 @@
+## Naming Conventions
+
+1. For the **probe** stage, probe jobs have a job id of the form `0-[1-9]+`, and are submitted by a DAG named `RunJobs.dag`.
+2. In the **processing** stage, jobs have ids `[1-9][0-9]+`, and are contained in `RunJobs0.dag`.
+3. Finally, for every **tail** process (numbered *n*, *n*>0), job ids are <code><i>n</i>-[1-9][0-9]+</code>, and are in <code>RunJobs<i>n</i>.dag</code>.
+
 # Configuration Parameters for the TaskWorker
 
 The following lists the parameters for automatic splitting that are used in the code with their default values:
