@@ -50,7 +50,7 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
 
 
 
-== Details for CRAB implementation *beware, obsolete, needs updating*
+== Details for CRAB implementation 
 
 1. In the DBS data discovery step the TaskWorker will detect that a dataset is only present in some TAPE locations, and instead of failing the task as we do now it will put the task in a state called STAGING. Code references:
    * Where we detect that a datased has only disk locations is here: https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DBSDataDiscovery.py#L127-L128
