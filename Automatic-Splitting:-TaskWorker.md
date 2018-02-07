@@ -23,3 +23,8 @@ config.TaskWorker.automaticTailRuntimeMinimumMins = 45
 config.TaskWorker.automaticTailRuntimeFraction = 0.2
 ```
 The default runtime for the probes is 15 minutes, and either 20% of the user-set processing runtime or 45 minutes for the tails, whichever is longer.
+
+To avoid the generated jobs fail due to excessive disk usage, a cap of 5 GB per job is put in place and can be configured:
+```python
+config.TaskWorker.automaticOutputSizeMaximum = 5 * 1000**3
+```
