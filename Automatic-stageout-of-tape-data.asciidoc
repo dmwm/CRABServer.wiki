@@ -54,7 +54,9 @@ After the C&O week, Marco, Stefano and Yutaro met (16/11/2017) and came up with 
 
 1. In the DBS data discovery step the TaskWorker will detect that a dataset is only present in some TAPE locations, and instead of failing the task as we do now it will put the task in a state called STAGING. Code references:
    * Where we detect that a datased has only disk locations is here: https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DBSDataDiscovery.py#L127-L128
-    keepOnlyDisk can be renamed and return both disk and tape locations. Update: not vaild anymore. We want to request blocks, and after applying the user's lumi mask.
+    keepOnlyDisk can be renamed and return both disk and tape locations.
+    Update: not vaild anymore. We want to request blocks, and after applying the user's lumi mask.
+    Q: how to get the blocks list from the user's lumi mask?
    * If only tape locations are present then change the task status using some comde similar to the DagmanSubmitter one: https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DagmanSubmitter.py#L422-L428 . Then contact Dynamo with a POST(?) possibly using https://github.com/dmwm/CRABServer/blob/master/src/python/RESTInteractions.py (it has retries in case of failure with exponential backoff already). We need to add a column to the task db to store the Dynamo request. It can be empty at task submission and can be filled with some code similar to https://github.com/dmwm/CRABServer/blob/master/src/python/CRABInterface/RESTTask.py#L245
 
 
