@@ -77,8 +77,7 @@ Some footnotes:
    * We should put a lifetime for tasks in STAGING
 
 == List of github issues (reference for implementation, replace above section)
-https://github.com/dmwm/CRABServer/issues?q=is%3Aopen+is%3Aissue+label%3A%22DATA+RECALL%22
-
+https://github.com/dmwm/CRABServer/labels/Area%3A%20DATA%20RECALL
 == Implementation from Dynamo side
 
 
