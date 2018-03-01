@@ -78,3 +78,55 @@ Some footnotes:
 
 == List of github issues (reference for implementation, replace above section)
 https://github.com/dmwm/CRABServer/issues?q=is%3Aopen+is%3Aissue+label%3A%22DATA+RECALL%22
+
+== Implementation from Dynamo side
+
+
+Hi Stefano, Leonardo, Diego,
+
+We finally have a version of CRAB-Dynamo interface that is ready to be tested. As a recap, spec agreement is here (thank you Stefano for putting this together):
+https://github.com/dmwm/CRABServer/wiki/Automatic-stageout-of-tape-data
+
+The test installation of the REST API is at
+https://t3desk007.mit.edu/registry/request
+
+Commands that correspond to the actions listed in the specs are:
+1. Request staging by list of blocks:
+  https://t3desk007.mit.edu/registry/request/copy
+    The request can be made through a GET call or by posting a JSON.
+    With GET, you give two fields item= and site=. item is the comma-separated list of block names (with # replaced by %23) and site should be T2* if you want to let Dynamo choose which T2 to stage the files to.
+    Example:
+        https://t3desk007.mit.edu/registry/request/copy?item=/A/B/C%23block1,/A/B/C%23block2&site=T2*
+    With JSON (a cleaner solution), you put the same information in JSON form and send it to the above URL with a header "Content-type: application/json". The JSON format is
+    {"item": [list of block names], "site": "T2*"}
+    In both cases, there is an optional parameter "n" which tells Dynamo how many copies of the set of blocks you want (probably not so useful for CRAB).
+
+3. Dynamo will reply with one of two messages
+  The query above will return you a JSON with a format
+     {"result": "OK", "message": "Copy requested", "data": [{"request_id": 18, "site": <site>, "item": [<list of blocks>], "group": "AnalysisOps", "n": 1, "status": "new", "first_request": "2018-02-26 23:57:37", "last_request": "2018-02-26 23:57:37", "request_count": 1}]}
+   If there is a problem with the request, the result will not be OK and there will be no data field. The data field will have exactly one entry if this is a new request (which should be the case because CRAB is making a staging request of datasets that did not exist on disk). If, however, for some reason there is already a request to transfer the same data to the same site, and if there are multiple of such, the data field will be a multi-entry list. In any case it is safe to just grab index 0 of the data field and use its request id.
+
+5. CRAB will poll for progress using the requestID
+  https://t3desk007.mit.edu/registry/request/pollcopy?request_id=<id>
+    A call to this URL returns a JSON that looks like
+    {"result": "OK", "message": "Request found", "data": [{"request_id": 14, "site": <site>, "item": [<list of blocks>], "group": "AnalysisOps", "n": 1, "status": "new", "first_request": "2018-02-26 23:25:41", "last_request": "2018-02-26 23:25:41", "request_count": 1}]}
+    The field you are interested is call_result["data"][0]["status"] which takes one of the following values: new, activated, updated, completed, rejected, cancelled.
+    If the status is "rejected", additional information will be available at call_result["data"][0]["rejection_reason"].
+    When the transfer is complete, the status becomes "completed".
+
+8. There will be a way for CRAB to cancel a pending request
+  https://t3desk007.mit.edu/registry/request/cancelcopy?request_id=<id>
+    A similar JSON with a "result" field is returned. Upon successful cancellation, the result will be "OK".
+
+Please note that the current URL at t3desk007.mit.edu is just a test location for you to integrate these calls and test them out. The production server will be at https://dynamo.mit.edu.
+
+Also more importantly, please let me know what certificate you will be using to communicate with Dynamo. We first need to authorize the DN before you can use any of the above calls.
+
+Cheers,
+Yutaro
+---------------------------------------------------------------
+
+LNS B24-420
+Massachusetts Institute of Technology
+yutaro.iiyama@cern.ch
+
