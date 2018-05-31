@@ -84,3 +84,12 @@ and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
 or, in new schema, in:  https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtcondor/blob/qa/code/templates/configs/90_cmslpc_jobrouter.config which currently uses https://gitlab.cern.ch/CMSSI/SubmissionInfrastructureScripts/blob/master/CMSLPCRoute.py
 
 ***
+
+## Updates from May 2018
+need to get back to Questions above:
+1. how do we deal with jobs which run into time limit ? 
+1. what happens to jobs killed by pilot reaching end of life before payload does ?
+
+Answer to second one is simple : HTC will restart those automatically (was tested)
+We are left with the real one:
+##  how do we deal with jobs which run into time limit ? 
