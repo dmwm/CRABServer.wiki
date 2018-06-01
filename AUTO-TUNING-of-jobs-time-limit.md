@@ -96,7 +96,8 @@ in particular: https://twiki.cern.ch/twiki/bin/view/CMS/GlideinWMSFrontendOpsGWM
 Summarizing what's relevant for our use case:
 1. pilots are requested based on the MATCH expression
 1. jobs are matched to pilots with the START expression
-1. start expression keeps being evaluated when the job starts to run on the pilot and if it becomes false, it kicks the job out (which happened to CRAB jobs)
+1. start expression is also evaluted a second time when jobs starts to run on the pilot (*) and if it becomes false, it kicks the job out (which happened to CRAB jobs)
+   * (*) From Diego Davila: "Using a more verbose debug setup at the startd, you can see that the START expression is evaluated twice, the second time JobStatus==2 in the jobClassAd, and jobStatus==1 in the first one"
 
 There is a global match+start expression, then there are more for each frontend group, those are ANDed. But currently groups match/start expressions do not involve Time, so we only worry about:
 https://gitlab.cern.ch/CMSSI/cmsgwms-frontend-configurations/blob/cern/global/frontend.xml#L20
