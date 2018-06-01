@@ -88,21 +88,32 @@ or, in new schema, in:  https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtc
 Was tried in Feb 2018, but we need to roll it back since it was resulting in lots of early job kill and restarts, putting load on schedd's and wasting resources.
 The problem is that we do not simply run on a vanilla condor pool, where that would have been fine.
 Our startd's are managed by glideinWms pilots, which have both a MATCH and a START expression
+
+Some documentation about this can be found in
+https://twiki.cern.ch/twiki/bin/view/CMS/GlideinWMSFrontendOpsGWMS
+in particular: https://twiki.cern.ch/twiki/bin/view/CMS/GlideinWMSFrontendOpsGWMS#Writing_expressions_match_expr_s
+
+Summarizing what's relevant for our use case:
+1. pilots are requested based on the MATCH expression
+1. jobs are matched to pilots with the START expression
+1. start expression keeps being evaluated when the job is running and if at any moment in time it becomes false, it kicks the job out (which happened to CRAB jobs)
+
+There is a global match+start expression, then there are more for each frontend group, those are ANDed. But currently groups match/start expressions do not involve Time, so we only worry about:
 https://gitlab.cern.ch/CMSSI/cmsgwms-frontend-configurations/blob/cern/global/frontend.xml#L20
-where the relevant parts are, converting a bit in English and taking out stuff added to convert all classAds to same unit (seconds):
+
+the relevant parts are, converting a bit in English and taking out stuff added to convert all classAds to same unit (seconds):
 ```
-match_expr:  MaxWallTimeMins > GLIDEIN_Job_Min_Time  AND
-            MaxWallTimeMins +10 min < ( GLIDEIN_Max_Walltime-GLIDEIN_Retire_Time_Spread )
+match_expr : MaxWallTimeMins +10 min < ( GLIDEIN_Max_Walltime-GLIDEIN_Retire_Time_Spread )
 start_expr : MaxWallTimeMins < GLIDEIN_ToDie-MyCurrentTime
-
-start_expr='ifthenelse(GLIDEIN_REQUIRED_OS=?="any", HAS_SINGULARITY=?=true,( isUndefined(REQUIRED_OS) || REQUIRED_OS=?="any" || REQUIRED_OS=?=GLIDEIN_REQUIRED_OS )) &amp;&amp; ifthenelse(MaxWallTimeMins=!=UNDEFINED,(MaxWallTimeMins*60)&lt;(GLIDEIN_ToDie-MyCurrentTime),I susp)) &amp;&amp; ((DynamicSlot =!= true) || (RequestCpus=?=Cpus))'>
 ```
-The start_expr is recalculated after analysis job has started (jobstatus==2) and
-thus will make the job be killed by the pilot (and automatically restared by the crab schedd)
-as soon as the MaxWallTimeMins is set again to the requested time.
+`MaxWallTimeMins` is what CRAB jobs request in their JDL
+the GLIDEIN_* classAds are defined in
+http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html, but
+GLIDEIN_ToDie which is the timestamp (seconds fom Epoch) when pilot will die (see: 
+https://www.slideshare.net/igor_sfiligoi/glideinwms-glidein-internals slide 22)
+The value of those GLIDEIN_* classAds is dyamically set in the factories and can be queried via commands like this
+`condor_status -pool vocms0805 -any -const 'MyType=="glidefactory" && regexp("CMSHTPC_T1_ES_PIC_ce07-multicore", Name)'` being vomcs0805 the CERN_Factory
 
-See:
-http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html
 
 ## Updates from May 2018
 need to get back to Questions above:
