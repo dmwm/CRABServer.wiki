@@ -96,7 +96,7 @@ in particular: https://twiki.cern.ch/twiki/bin/view/CMS/GlideinWMSFrontendOpsGWM
 Summarizing what's relevant for our use case:
 1. pilots are requested based on the MATCH expression
 1. jobs are matched to pilots with the START expression
-1. start expression keeps being evaluated when the job is running and if at any moment in time it becomes false, it kicks the job out (which happened to CRAB jobs)
+1. start expression keeps being evaluated when the job starts to run on the pilot and if it becomes false, it kicks the job out (which happened to CRAB jobs)
 
 There is a global match+start expression, then there are more for each frontend group, those are ANDed. But currently groups match/start expressions do not involve Time, so we only worry about:
 https://gitlab.cern.ch/CMSSI/cmsgwms-frontend-configurations/blob/cern/global/frontend.xml#L20
@@ -118,7 +118,16 @@ The value of those GLIDEIN_* classAds is dyamically set in the factories and can
 `condor_status -pool vocms0805 -any -const 'MyType=="glidefactory" && regexp("CMSHTPC_T1_ES_PIC_ce07-multicore", Name)' -af GLIDEIN_Max_Walltime` being vomcs0805 the CERN_Factory
 
 The above means that when we want to start a job in a slot which may expire before the job, we need to change `MaxWallTimeMins` or the job will be immediately killed.
-Hence we need to change the Periodic_Remove expression in JDL not to depend on MaxWallTimeMins
+Hence we need to change the Periodic_Remove expression in JDL not to depend on MaxWallTimeMins.
+
+Easiest way seems to keep MaxWallTimeMins as the indicator of the pilot slot that we
+want the job to fit in, but use a different classAd for the Periodic_Remove, allowing the job to run longer up to when glidein dies and jobs are killed and automatically restarted, or when they hit the time limit defined for them in a new classAd. Can start with using the user-specified Max time (or the default), keeping the spirit of the initial proposal. So will edit https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DagmanCreator.py
+
+1. define  `MaxWallTimeMinsOrig`
+1. use t`MaxWallTimeMinsOrig`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
+1. in the JobRouter time tuning will edit `MaxWallTimeMin` instead of (or i addition to) defining the new `EstimatedWallTimeMins`
+
+now tracked as: https://github.com/dmwm/CRABServer/issues/5683
 
 ## Updates from May 2018
 need to get back to Questions above:
@@ -127,4 +136,8 @@ need to get back to Questions above:
 
 Answer to second one is simple : HTC will restart those automatically (was tested)
 We are left with the real one:
+
+
 ##  how do we deal with jobs which run into time limit ? 
+
+1. STEP 0: try to minimize them by making the time estimate large enough that on averate at least 99% of the jobs will fit.
