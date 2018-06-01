@@ -110,19 +110,15 @@ Where:
 ```
  NAME                      |TYPICAL VALUE|    MEANING
 MaxWallTimeMins            | few hours   | what CRAB jobs request in their JDL
-GLIDEIN_Max_Walltime       |   2 days    | Max allowed time for the glidein see http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html#lifetime
+GLIDEIN_Max_Walltime       | 2~3 days    | Max allowed time for the glidein see http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html#lifetime
 GLIDEIN_Retire_Time_Spread |   2 hours   | a random spread to smooth out glideins all ending simultaneously see glidein see http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html#lifetime
 ```
 
-
-`MaxWallTimeMins` is what CRAB jobs request in their JDL
-the GLIDEIN_* classAds are defined in
-http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html, but
-GLIDEIN_ToDie which is the timestamp (seconds fom Epoch) when pilot will die (see: 
-https://www.slideshare.net/igor_sfiligoi/glideinwms-glidein-internals slide 22)
 The value of those GLIDEIN_* classAds is dyamically set in the factories and can be queried via commands like this
-`condor_status -pool vocms0805 -any -const 'MyType=="glidefactory" && regexp("CMSHTPC_T1_ES_PIC_ce07-multicore", Name)'` being vomcs0805 the CERN_Factory
+`condor_status -pool vocms0805 -any -const 'MyType=="glidefactory" && regexp("CMSHTPC_T1_ES_PIC_ce07-multicore", Name)' -af GLIDEIN_Max_Walltime` being vomcs0805 the CERN_Factory
 
+The above means that when we want to start a job in a slot which may expire before the job, we need to change `MaxWallTimeMins` or the job will be immediately killed.
+Hence we need to change the Periodic_Remove expression in JDL not to depend on MaxWallTimeMins
 
 ## Updates from May 2018
 need to get back to Questions above:
