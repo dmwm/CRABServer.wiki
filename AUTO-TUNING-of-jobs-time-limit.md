@@ -90,10 +90,11 @@ The problem is that we do not simply run on a vanilla condor pool, where that wo
 Our startd's are managed by glideinWms pilots, which have both a MATCH and a START expression
 https://gitlab.cern.ch/CMSSI/cmsgwms-frontend-configurations/blob/cern/global/frontend.xml#L20
 i.e.
-`
+```
 match_expr='((glidein["attrs"].get("GLIDEIN_MaxMemMBs", 0) == 0) or (job.get("RequestMemory", 99999)&lt;=glidein["attrs"]["GLIDEIN_MaxMemMBs"])) and ((job.get("REQUIRED_OS", "any")=="any")  or (glidein["attrs"].get("GLIDEIN_REQUIRED_OS", "any")=="any")  or (job.get("REQUIRED_OS")==glidein["attrs"]["GLIDEIN_REQUIRED_OS"])) and ((job.get("MaxWallTimeMins", 0)*60)&gt;=glidein["attrs"].get("GLIDEIN_Job_Min_Time", 0)) and ((job.get("MaxWallTimeMins", 0)+10)&lt;(glidein["attrs"]["GLIDEIN_Max_Walltime"]-glidein["attrs"]["GLIDEIN_Retire_Time_Spread"])/60)'
+
 start_expr='ifthenelse(GLIDEIN_REQUIRED_OS=?="any", HAS_SINGULARITY=?=true,( isUndefined(REQUIRED_OS) || REQUIRED_OS=?="any" || REQUIRED_OS=?=GLIDEIN_REQUIRED_OS )) &amp;&amp; ifthenelse(MaxWallTimeMins=!=UNDEFINED,(MaxWallTimeMins*60)&lt;(GLIDEIN_ToDie-MyCurrentTime),(16*3600)&lt;(GLIDEIN_ToDie-MyCurrentTime)) &amp;&amp; ((DynamicSlot =!= true) || (RequestCpus=?=Cpus))'>
-`
+```
 The start_expr is recalculated after analysis job has started (jobstatus==2) and
 thus will make the job be killed by the pilot (and automatically restared by the crab schedd)
 as soon as the MaxWallTimeMins is set again to the requested time.
