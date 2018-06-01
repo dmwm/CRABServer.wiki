@@ -123,8 +123,10 @@ Hence we need to change the Periodic_Remove expression in JDL not to depend on M
 Easiest way seems to keep MaxWallTimeMins as the indicator of the pilot slot that we
 want the job to fit in, but use a different classAd for the Periodic_Remove, allowing the job to run longer up to when glidein dies and jobs are killed and automatically restarted, or when they hit the time limit defined for them in a new classAd. Can start with using the user-specified Max time (or the default), keeping the spirit of the initial proposal. So will edit https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/DagmanCreator.py
 
-1. define  `MaxWallTimeMinsOrig`
-1. use t`MaxWallTimeMinsOrig`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
+1. define
+   * `MaxWallTimeMinsRun` : the max allowed to the job to run
+   * `MaxWallTimeMins`    : the time request for the matching (stick to name gWMS wants)
+1. use `MaxWallTimeMinsRun`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
 1. in the JobRouter time tuning will edit `MaxWallTimeMin` instead of (or i addition to) defining the new `EstimatedWallTimeMins`
 
 now tracked as: https://github.com/dmwm/CRABServer/issues/5683
