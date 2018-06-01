@@ -106,6 +106,15 @@ the relevant parts are, converting a bit in English and taking out stuff added t
 match_expr : MaxWallTimeMins +10 min < ( GLIDEIN_Max_Walltime-GLIDEIN_Retire_Time_Spread )
 start_expr : MaxWallTimeMins < GLIDEIN_ToDie-MyCurrentTime
 ```
+Where:
+```
+ NAME                      |TYPICAL VALUE|    MEANING
+MaxWallTimeMins            | few hours   | what CRAB jobs request in their JDL
+GLIDEIN_Max_Walltime       |   2 days    | Max allowed time for the glidein see http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html#lifetime
+GLIDEIN_Retire_Time_Spread |   2 hours   | a random spread to smooth out glideins all ending simultaneously see glidein see http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html#lifetime
+```
+
+
 `MaxWallTimeMins` is what CRAB jobs request in their JDL
 the GLIDEIN_* classAds are defined in
 http://glideinwms.fnal.gov/doc.prd/factory/custom_vars.html, but
