@@ -151,5 +151,4 @@ We are left with the real one:
 
 1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning
 
-1. STEP 1: look into a way increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone is we change MaxWallTimeMins in the classAd according to JobStart
-   * requires some investigation
+1. STEP 1: look into a way to increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone if we change MaxWallTimeMins in the classAd according to JobStart. Requires some investigation
