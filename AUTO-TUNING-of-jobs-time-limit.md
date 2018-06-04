@@ -135,9 +135,11 @@ now tracked as: https://github.com/dmwm/CRABServer/issues/5683
 ## Updates from May 2018
 The solution to the problem above is to have two classAds:
 
-1.     **MaxWallTimeMins** used by gWms for matching and starting
-1.     **MaxWallTimeMinsRun** used by crab schedd's to set how long job can run before PeriodicRemove kicks in
+1. **MaxWallTimeMins** used by gWms for matching and starting (name set in gWms FrontEnd config)
+1. **MaxWallTimeMinsRun** used by crab schedd's to set how long job can run before PeriodicRemove kicks in
 
+Note that since the introduction of Automatic Splitting we have also two more similar classAds:
+MaxWallTimeMinsProbe and MaxWallTimeMinsTail which are used to set MaxWallTimeMins for probe and tail jobs. Time Tuning is not allowed (currently) on Automatic Splitting tasks, but generally speaking the bulk of jobs in those tasks may still benefit from being run in slots with less time to live than the (reasonably conservative) estimate obtained from the probe jobs.
 
 Now need to get back to Questions above:
 1. how do we deal with jobs which run into time limit ? 
