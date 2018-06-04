@@ -133,7 +133,13 @@ want the job to fit in, but use a different classAd for the Periodic_Remove, all
 now tracked as: https://github.com/dmwm/CRABServer/issues/5683
 
 ## Updates from May 2018
-need to get back to Questions above:
+The solution to the problem above is to have two classAds:
+
+1.     **MaxWallTimeMins** used by gWms for matching and starting
+1.     **MaxWallTimeMinsRun** used by crab schedd's to set how long job can run before PeriodicRemove kicks in
+
+
+Now need to get back to Questions above:
 1. how do we deal with jobs which run into time limit ? 
 1. what happens to jobs killed by pilot reaching end of life before payload does ?
 
@@ -143,4 +149,7 @@ We are left with the real one:
 
 ##  how do we deal with jobs which run into time limit ? 
 
-1. STEP 0: try to minimize them by making the time estimate large enough that on averate at least 99% of the jobs will fit.
+1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning
+
+1. STEP 1: look into a way increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone is we change MaxWallTimeMins in the classAd according to JobStart
+   * requires some investigation
