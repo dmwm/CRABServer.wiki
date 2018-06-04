@@ -118,7 +118,7 @@ GLIDEIN_Retire_Time_Spread |   2 hours   | a random spread to smooth out glidein
 The value of those GLIDEIN_* classAds is dyamically set in the factories and can be queried via commands like this
 `condor_status -pool vocms0805 -any -const 'MyType=="glidefactory" && regexp("CMSHTPC_T1_ES_PIC_ce07-multicore", Name)' -af GLIDEIN_Max_Walltime` being vomcs0805 the CERN_Factory
 
-The above means that when we want to start a job in a slot which may expire before the job, we need to change `MaxWallTimeMins` or the job will be immediately killed.
+The above means that when we want to start a job in a slot which may expire before the job, we can not change `MaxWallTimeMins` or the job will be immediately killed.
 Hence we need to change the Periodic_Remove expression in JDL not to depend on MaxWallTimeMins.
 
 Easiest way seems to keep MaxWallTimeMins as the indicator of the pilot slot that we
@@ -130,7 +130,7 @@ want the job to fit in, but use a different classAd for the Periodic_Remove, all
 1. use `MaxWallTimeMinsRun`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
 1. in the JobRouter time tuning will edit `MaxWallTimeMin` instead of (or i addition to) defining the new `EstimatedWallTimeMins`
 
-now tracked as: https://github.com/dmwm/CRABServer/issues/5683
+now tracked as: https://github.com/dmwm/CRABServer/issues/5683 and deployed in pre-prod on June 4th
 
 ## Updates from May 2018
 The solution to the problem above is to have two classAds:
