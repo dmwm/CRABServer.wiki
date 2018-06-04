@@ -153,4 +153,4 @@ We are left with the real one:
 
 1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning
 
-1. STEP 1: look into a way to increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone if we change MaxWallTimeMins in the classAd according to JobStart. Requires some investigation
+1. STEP 1: look into a way to increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone if we change MaxWallTimeMins in the classAd according to JobStart. Requires some investigation, but it is possible that we can use `MaxWallTimeMins=EstimatedWallTimeMins*(1+JobStarts)` in the submit JDL and keep editing EstimatedWallTimeMins for Idle jobs only via the JobRouter. If that works we also need to cap MaxWallTimeMins at 46h.
