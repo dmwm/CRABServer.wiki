@@ -155,7 +155,7 @@ We are left with the real one:
 ##  how do we deal with jobs which run into time limit ? 
 
 1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning. Refinements :
-* as done in Unified: do not time tune tasks running >24h, little to gain, and likely risky
+   * as done in Unified: do not time tune tasks running >24h, little to gain, and likely risky
 
 1. STEP 1: become more aggressive in time tuning (slowly) and watch things. Requires good monitoring setup.
 But we currently expect that the above will be sufficient to cut idle slots below attention threshold.
