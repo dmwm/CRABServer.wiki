@@ -51,7 +51,7 @@ in hopefully fixed forever format so that the "values" can be extracted
 and one would e.g. pick the 95.0 one (i.e. 19.8 hours)
 ```
 
- - gwmsmon : https://github.com/juztas/gwmsmon
+ - gwmsmon : https://github.com/dmwm/gwmsmon
 
  - how this is done in production: https://github.com/CMSCompOps/WmAgentScripts/blob/master/Unified/go_condor.py#L168
  Note:  There, Unified pre-computes the final number - `go_condor.py` is simply converting the Unified data to a JobRouter configuration.  Here, we would be doing the calculation in the script based on the raw data from gwmsmon.
