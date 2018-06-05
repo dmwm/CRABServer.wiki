@@ -18,7 +18,7 @@ But gWms uses the time limit both to kill jobs (so it is good to be conservative
       - JobRouter scales much better than a cronjob performing `condor_qedit` for CRAB3 jobs.
    - In order to preserve a single autocluster per task, all jobs in a CRAB3 task will get the same value of `EstimatedWallTimeMins`.
 
-As of April 19, Justas has done the work in gwmsmon [1]
+As of April 19, 2017, Justas has done the work in gwmsmon [1]
 
 Work to do is tracked in:
  - https://its.cern.ch/jira/projects/CMSANOPS/issues/CMSANOPS-24
@@ -86,6 +86,8 @@ or, in new schema, in:  https://gitlab.cern.ch:8443/ai/it-puppet-module-vocmshtc
 ***
 ## Brian's solution above did not work
 Was tried in Feb 2018, but we need to roll it back since it was resulting in lots of early job kill and restarts, putting load on schedd's and wasting resources.
+
+**Refined Solution** 
 The problem is that we do not simply run on a vanilla condor pool, where that would have been fine.
 Our startd's are managed by glideinWms pilots, which have both a MATCH and a START expression
 
