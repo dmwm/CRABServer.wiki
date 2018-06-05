@@ -132,8 +132,6 @@ want the job to fit in, but use a different classAd for the Periodic_Remove, all
 1. use `MaxWallTimeMinsRun`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
 1. in the JobRouter time tuning will edit `MaxWallTimeMin` instead of (or i addition to) defining the new `EstimatedWallTimeMins`
 
-now tracked as: https://github.com/dmwm/CRABServer/issues/5683 and deployed in pre-prod on June 4th, 2018
-
 ## Updates from May 2018
 The solution to the problem above is to have two classAds:
 
@@ -142,6 +140,9 @@ The solution to the problem above is to have two classAds:
 
 Note that since the introduction of Automatic Splitting we have also two more similar classAds:
 MaxWallTimeMinsProbe and MaxWallTimeMinsTail which are used to set MaxWallTimeMins for probe and tail jobs. Time Tuning is not allowed (currently) on Automatic Splitting tasks, but generally speaking the bulk of jobs in those tasks may still benefit from being run in slots with less time to live than the (reasonably conservative) estimate obtained from the probe jobs.
+
+now tracked as: https://github.com/dmwm/CRABServer/issues/5683 and deployed in pre-prod on June 4th, 2018
+
 
 Now need to get back to Questions above:
 1. how do we deal with jobs which run into time limit ? 
