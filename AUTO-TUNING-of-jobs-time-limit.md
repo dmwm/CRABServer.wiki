@@ -132,7 +132,7 @@ want the job to fit in, but use a different classAd for the Periodic_Remove, all
 1. use `MaxWallTimeMinsRun`  in place of `MaxWallTimeMins` in `periodic_remove` and `+PeriodicRemoveReason`
 1. in the JobRouter time tuning will edit `MaxWallTimeMin` instead of (or i addition to) defining the new `EstimatedWallTimeMins`
 
-now tracked as: https://github.com/dmwm/CRABServer/issues/5683 and deployed in pre-prod on June 4th
+now tracked as: https://github.com/dmwm/CRABServer/issues/5683 and deployed in pre-prod on June 4th, 2018
 
 ## Updates from May 2018
 The solution to the problem above is to have two classAds:
@@ -153,6 +153,13 @@ We are left with the real one:
 
 ##  how do we deal with jobs which run into time limit ? 
 
-1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning
+1. STEP 0: try to minimize them by making the time estimate large enough that on average at least 99% of the jobs will fit. Beware that first jobs to complete may be the ones which fail for random reason: start very conservative in tuning. Refinements :
+* as done in Unified: do not time tune tasks running >24h, little to gain, and likely risky
 
-1. STEP 1: look into a way to increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone if we change MaxWallTimeMins in the classAd according to JobStart. Requires some investigation, but it is possible that we can use `MaxWallTimeMins=EstimatedWallTimeMins*(1+JobStarts)` in the submit JDL and keep editing EstimatedWallTimeMins for Idle jobs only via the JobRouter. Also cap MaxWallTimeMins at 46h:  `MaxWallTimeMins=min(EstimatedWallTimeMins*(1+JobStarts),2760)`
+1. STEP 1: become more aggressive in time tuning (slowly) and watch things. Requires good monitoring setup.
+But we currently expect that the above will be sufficient to cut idle slots below attention threshold.
+
+1. STEP 2: use maxwalltime more aggressively to detect early and restart elsewhere doomed jobs (malfunctioning hardware, data reading problems), basically reset MaxWallTimeMinsRun from the very conservative default (or value
+set by users) to something sensible. This is very likely not needed, but if we find that we can't live with the
+associated inefficiency here's a possible plan:
+look into a way to increase match time for resubmissions: need to verify which status sequence do jobs go through so that JobRouter leaves them alone if we change MaxWallTimeMins in the classAd according to JobStart. Requires some investigation, but it is possible that we can use `MaxWallTimeMins=EstimatedWallTimeMins*(1+JobStarts)` in the submit JDL and keep editing EstimatedWallTimeMins for Idle jobs only via the JobRouter. Also cap MaxWallTimeMins at 46h:  `MaxWallTimeMins=min(EstimatedWallTimeMins*(1+JobStarts),2760)`
