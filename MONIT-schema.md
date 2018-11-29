@@ -16,3 +16,8 @@ https://github.com/vkuznet/CMSSpark/blob/master/src/python/CMSSpark/aso_stats.py
 [CRAB grafana dashboard](https://monit-grafana.cern.ch/d/000000185/_project-cmsops-crabmetrics?orgId=10)
 
 [ASO grafana dashboard](https://monit-grafana.cern.ch/d/000000184/_project-cmsops-asometrics?orgId=10&refresh=1m)
+
+## Reporting for global CMS monitoring
+References:
+[CMS monitoring project](https://monit-grafana.cern.ch/d/000000530/cms-monitoring-project?orgId=11)
+https://its.cern.ch/jira/browse/CMSMONIT-41
