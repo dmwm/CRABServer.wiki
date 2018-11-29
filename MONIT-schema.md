@@ -33,11 +33,14 @@ CRAB will set the following classAds with the indicated values. What we do not s
 The name of the attrivute and in the [google sheet](https://docs.google.com/spreadsheets/d/1_ismyL0-k6TH2y3fHzde54vYN2TlX_IzTJivyj97oW0/edit#gid=0) is also indicated for reference
 
 ```
-| Monitoring Attribute|    classAd         | Possible values     |
+| Monitoring Attribute|    classAd         | Possible values          |
 | Tool                | CMS_Tool           | User or HammerCloud  [1] |
-| Submission Tool     | CMS_SubmissionTool | CRAB |
-
+| Submission Tool     | CMS_SubmissionTool | CRAB                     |
+| Type                | CMS_Type           | Analysis or Test [1]     |
+| JobType             | CMS_JobType        | User or xyz   [1]        |
+| TaskType            | CMS_TaskType       | cmsRun or script or      |
+|                     |                    |  HammerCloud             |
 ```
 Notes
-[1] HammerCloud "mode" will be detected by finding in the submisison configuration
-` general.activity='HXxyx' ` see  [MONIT-28](https://its.cern.ch/jira/browse/CMSMONIT-28?focusedCommentId=2370526&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-2370526) in which case `xyz` will be used as JobType
+
+[1] HammerCloud "mode" will be detected by finding in the submisison configuration an activity flag which starts with `HC` i.e. `general.activity='HCxyz' ` see  [MONIT-28](https://its.cern.ch/jira/browse/CMSMONIT-28?focusedCommentId=2370526&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-2370526) in which case Type will be set to Test,  JobType to xyz 
