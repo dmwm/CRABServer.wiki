@@ -40,7 +40,19 @@ The name of the attrivute and in the [google sheet](https://docs.google.com/spre
 | JobType             | CMS_JobType        | User or xyz   [1]        |
 | TaskType            | CMS_TaskType       | cmsRun or script or      |
 |                     |                    |  HammerCloud             |
+| PrimaryInputType    | CMS_InputType      | Data or MC or None [2]   |
+| PrimaryInput        |    not valid       |  not set    [3]          |
+| SecondaryInput      |    not valid       |  not set    [3]          |
+
+I'd rather add if input data was read locally or via xrootd.
+
 ```
 Notes
 
 [1] HammerCloud "mode" will be detected by finding in the submisison configuration an activity flag which starts with `HC` i.e. `general.activity='HCxyz' ` see  [MONIT-28](https://its.cern.ch/jira/browse/CMSMONIT-28?focusedCommentId=2370526&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-2370526) in which case Type will be set to Test,  JobType to xyz 
+
+[2] will be set according to primary input data tier
+
+[3] no idea what to do, IMO it is totally useless
+
+
