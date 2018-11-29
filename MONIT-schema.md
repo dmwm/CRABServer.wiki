@@ -17,8 +17,16 @@ https://github.com/vkuznet/CMSSpark/blob/master/src/python/CMSSpark/aso_stats.py
 
 [ASO grafana dashboard](https://monit-grafana.cern.ch/d/000000184/_project-cmsops-asometrics?orgId=11)
 
-## Reporting for global CMS monitoring
-References:
-[CMS monitoring project](https://monit-grafana.cern.ch/d/000000530/cms-monitoring-project?orgId=11)
+## Reporting for global [CMS monitoring project](https://monit-grafana.cern.ch/d/000000530/cms-monitoring-project?orgId=11)
+
+### References:
+
+[initial discussion meeting](https://indico.cern.ch/event/776382/) and [google doc](https://indico.cern.ch/event/776382/attachments/1759039/2853435/go) discussed there
 
 [issue tracking in JIRA](https://its.cern.ch/jira/browse/CMSMONIT-41)
+
+[google sheet](https://docs.google.com/spreadsheets/d/1_ismyL0-k6TH2y3fHzde54vYN2TlX_IzTJivyj97oW0/edit#gid=0) with list of high level attributes to be reported for aggregation in InfluxDB
+
+### Plan
+
+CRAB will set the following classAds with the indicated values. What we do not set can be set by [STOMP feeding script](https://github.com/dmwm/cms-htcondor-es) (aka Benjamin's script) or left to the default setting of `unknown`
