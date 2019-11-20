@@ -3,7 +3,7 @@
 ## Scripts
 
 Send data to MONIT-ES for CRAB metrics:
-https://github.com/dmwm/CRABServer/blob/master/scripts/Monitor/GenerateMONIT.py
+https://github.com/dmwm/CRABServer/blob/master/src/script/Monitor/GenerateMONIT.py
 
 Send data to MONIT-ES for ASO metrics:
 https://github.com/dmwm/AsyncStageout/blob/master/bin/aso_metrics_ora.py
