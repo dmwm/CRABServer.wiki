@@ -81,8 +81,7 @@ since this `CRABServerAuth.py` file contains passwords, they are not kept in pub
    * this was justified since already `config.General.instance` was used to indicate a particular REST host in order to support submission to private developer VM's via thins like `General.instance = 'stefanovm2.cern.ch'`
 * this require that there is always a 1:1 mapping between Data Base instance and REST Host instance, so that the CRAB Client can figure out the two (needed to build the HTTP queries) from a single parameter.
 * the code which maps the `General.instance` parameter into a REST hostname and a DataBase instance is in
-
-* given the Data Base instance from the
+https://github.com/dmwm/CRABClient/blob/301de634b1fe16bf11696d975133487cd0094d37/src/python/CRABClient/ClientUtilities.py#L195
 
 
 ### CRABTaskWorker
@@ -90,5 +89,24 @@ since this `CRABServerAuth.py` file contains passwords, they are not kept in pub
 
 ## Changes to better manage current situation
 
+#### 1. CRAB Client
+Modify CRAB Client so that the submitter can select REST host and Data Base instance independently
+* be backward compatible with pre-2020 use (it is OK to break compatibility for K8s clusters)
+* do not introduce a new parameter, too much work
+* one possibility: allow `General.instance` to have the syntax: `resthost/dbinstance` supporting also nicknames. E.g. the following would be valid instances, with obvious meaning:
+```
+prod
+preprod
+test2/preprod
+cmsweb-test2.cern.ch/dev
+test2/dev
+stefanovm.cern.ch
+k8s/preprod
+```
+* formally `instance` has the format `a[.b.c][/i]` where `a, b, c` and `i` are alphabetic strings
+   * if `.b.c` is not present, `a` is interpreted as a nickname and matched against a table of known names which will indicate for each a REST host fqdn and a Data Base instance
+   * if `.b.c` is present, `a.b.c` is interpreted as the REST host fqdn
+   * if `/i` is not present the database instance is the one indicated in the table, or `dev` (default for unknown hosts)
+   * if `/i` is present, `i` is used as Data Base instance name
 
-
+#### 2. CRAB Task Worker
