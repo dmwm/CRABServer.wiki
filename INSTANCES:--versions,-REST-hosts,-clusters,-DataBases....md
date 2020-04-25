@@ -8,4 +8,11 @@
     * cmsweb-test.cern.ch K8s developemnt (Valentin's playground)
     * cmsweb-test[1-6].cern.ch test (developers') clusters for application developers
       * cmsweb-test2.cern.ch is reserved for CRAB usage
-* 
+    * private VM's like stefanovm.cern.ch or stefanovm2
+* Oracle Data Base has several instances:
+   * Production on CMS Production Oracle cluster `cmsr`
+   * Preprod  on `devdb11` username: `cmsweb_analysis_preprod`
+   * Dev on `devdb11` username: `cmsweb_analysis_dev`
+   * private like Stefano's or Diego's private DB's on `devdb11`
+
+
