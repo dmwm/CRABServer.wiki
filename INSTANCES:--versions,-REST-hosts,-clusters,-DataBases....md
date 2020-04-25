@@ -85,6 +85,22 @@ https://github.com/dmwm/CRABClient/blob/301de634b1fe16bf11696d975133487cd0094d37
 
 
 ### CRABTaskWorker
+As an user of CRAB DataBase each TaskWorker instance need to identify one REST host to talk to
+and the DB instance to use.
+* there is a set of pre-defined host/instance pair in the code, each TW instance can pick one of those via the configuration parameter `config.TaskWorker.mode` in the `TaskWorkerConfig.py` file. Relevant code is in `MasterWorker.py` where the value of this configuration parameter is called `MODEURL`:
+```python
+MODEURL = {'cmsweb-dev': {'host': 'cmsweb-dev.cern.ch', 'instance':  'dev'},
+           'cmsweb-test': {'host': 'cmsweb-test.cern.ch', 'instance': 'preprod'},
+           'cmsweb-preprod': {'host': 'cmsweb-testbed.cern.ch', 'instance': 'preprod'},
+           'cmsweb-prod': {'host': 'cmsweb.cern.ch', 'instance':  'prod'},
+           'test' :{'host': None, 'instance': 'preprod'},
+           'private': {'host': None, 'instance':  'dev'},
+          }
+```
+* if `mode` is set to `'test'` or `'private'`, then the host name for the REST needs to be specified in the `TaskWorkerConfig.py` configuration file via the (badly named) parameter `config.TaskWorker.resturl` e.g.:
+```python
+config.TaskWorker.resturl = 'stefanovm.cern.ch'
+```
 
 
 ## Changes to better manage current situation
