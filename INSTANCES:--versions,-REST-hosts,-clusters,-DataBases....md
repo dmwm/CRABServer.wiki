@@ -27,7 +27,66 @@
 
 ## Implementation details and configurations as of April 2020
 
-### CRAB
+### CRABServer
+* the possible DataBase instances it can connect to are specified via the file `/data/srv/current/auth/crabserver/CRABServerAuth.py` which is not part of CRAB source code in this github repository but in principle is written ad-hoc for every machine where CRABServer is installed (see https://twiki.cern.ch/twiki/bin/view/CMSPublic/CMSCrabRESTInterface#Authentication_with_CERN_Oracle ). E.g. the CRAB REST production instance in cmsweb.cern.ch uses this (passwords have been removed)
+```python
+import cx_Oracle as DB
+import socket
+fqdn = socket.getfqdn().lower()
+dbconfig = {'preprod': {'.title': 'Pre-production',
+                        '.order': 1,
+                        '*': {'clientid': 'cmsweb-preprod@%s' %(fqdn),
+                              'dsn': 'devdb11',
+                              'liveness': 'select sysdate from dual',
+                              'password': '*****' ,
+                              'schema': 'cmsweb_analysis_preprod',
+                              'timeout': 300,
+                              'trace': True,
+                              'type': DB,
+                              'user': 'cmsweb_analysis_preprod'}},
+            'prod': {'.title': 'Production',
+                     '.order': 0,
+                     'GET': {'clientid': 'cmsweb-prod-r@%s' %(fqdn),
+                             'dsn': 'cmsr',
+                             'liveness': 'select sysdate from dual',
+                             'password': '*****',
+                             'schema': 'cms_analysis_reqmgr_r',
+                             'timeout': 300,
+                             'trace': True,
+                             'type': DB,
+                             'user': 'cms_analysis_reqmgr_r'},
+                     '*':  {'clientid': 'cmsweb-prod-w@%s' %(fqdn),
+                            'dsn': 'cmsr',
+                            'liveness': 'select sysdate from dual',
+                            'password': '******',
+                            'schema': 'cms_analysis_reqmgr_w',
+                            'timeout': 300,
+                            'trace': True,
+                            'type': DB,
+                            'user': 'cms_analysis_reqmgr_w'}}}
+```
+since this `CRABServerAuth.py` file contains passwords, they are not kept in publicly available repositories.
+
+* the CRABServer REST API machinery detects the Data Base instance from the URL in the HTTP request and selects the appropriate Oracle connection instance.
+
+### CRABClient
+
+* CRABClient configuration file accepts the parameter `config.General.instance` which can also be passed as an option in the command line, and e.g. `crab submit --help` lists this option:
+```
+ --instance=INSTANCE   Running instance of CRAB service. Valid values are
+                        ['test1', 'test3', 'test2', 'prod', 'preprod', 'test',
+                        'k8s'].
+```
+  where it is apparent how in January we added some K8s cluster overloading the parameter "instance" to indicate a particular REST instance instead of the DB instance.
+   * this was justified since already `config.General.instance` was used to indicate a particular REST host in order to support submission to private developer VM's via thins like `General.instance = 'stefanovm2.cern.ch'`
+* this require that there is always a 1:1 mapping between Data Base instance and REST Host instance, so that the CRAB Client can figure out the two (needed to build the HTTP queries) from a single parameter.
+* the code which maps the `General.instance` parameter into a REST hostname and a DataBase instance is in
+
+* given the Data Base instance from the
+
+
+### CRABTaskWorker
+
 
 ## Changes to better manage current situation
 
