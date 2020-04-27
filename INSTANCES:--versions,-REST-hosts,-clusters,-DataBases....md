@@ -126,3 +126,14 @@ k8s/preprod
    * if `/i` is present, `i` is used as Data Base instance name
 
 #### 2. CRAB Task Worker
+Should do like for CrabClient, while taking advantage that here we have
+freedome with configuration file.
+keep a smaller set of nicknames (MODEURLs) where both REST host and DB instance are hardcoded.
+Support also `MODERUL='other'` which incorporates old test/private in which case both instance and url
+must be specified :
+* take this change to rename `config.TaskWorker.resturl` to `config.TaskWorker.resthost`
+* introduce `config.TaskWorker.dbinstance`
+This should require changes to:
+   * https://github.com/dmwm/CRABServer/blob/c56580b172d21706f652462010f7fee610ffa4a8/src/python/TaskWorker/MasterWorker.py#L34-L40
+and
+   * https://github.com/dmwm/CRABServer/blob/c56580b172d21706f652462010f7fee610ffa4a8/src/python/TaskWorker/MasterWorker.py#L122-L131
