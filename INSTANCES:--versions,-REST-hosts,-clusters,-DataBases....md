@@ -1,3 +1,10 @@
+## Executive Summary
+* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base one of either:
+1.  one of a small set of predefined nicknames : `[prod|preprod|dev]`
+1.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod/|dev|private]`
+
+
+
 ## Concepts and definitions
 * CRABServer service is a REST interface to CRAB Oracle Data Base
 * CRABServer runs inside CMSWEB framework, so it is part of a given CMSWEB cluster
