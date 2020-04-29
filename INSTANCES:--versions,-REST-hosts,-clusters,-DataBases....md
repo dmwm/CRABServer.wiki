@@ -1,8 +1,22 @@
 ## Executive Summary
-* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base one of either:
-1.  one of a small set of predefined nicknames : `[prod|preprod|dev]`
-1.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod/|dev|private]`
+* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base one of either 1. or 2. below:
+1.  one of a small set of predefined nicknames : 
+    
+ nickname | REST host | DB instance
+ ---------|-----------|------------
+ prod | cmsweb.cern.ch | prod
+ preprod | cmsweb-testbed.cern.ch | preprod
+ k8s | cmsweb-k8s-testbed.cern.ch | preprod
+ test | cmsweb-test2.cern.ch | dev
+ dev  | cmsweb-test.cern.ch | dev
 
+2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev|private]`
+
+   * the way to indicate `REST host` and `DB instance` differs for CRABClient and TaskWorker (to limit code develpment effort)
+     * CRABClient : in crabConfig.py set config.General.instance to `host/instance` e.g. `'stefanovm2.cern.ch/dev'`
+     * TaskWorker : REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
+        * `config.TaskWorker.resthost = 'cmsweb-test3.cern.ch'`
+        * `config.TaskWorker.dbinstance = 'dev'`
 
 
 ## Concepts and definitions
