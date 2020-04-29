@@ -15,7 +15,7 @@
    * the way to indicate `REST host` and `DB instance` differs for CRABClient and TaskWorker (to limit code develpment effort)
      * CRABClient : in crabConfig.py set config.General.instance to `host/instance` e.g. `'stefanovm2.cern.ch/dev'`
      * TaskWorker : REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
-        * `config.TaskWorker.resthost = 'cmsweb-test3.cern.ch'`
+        * `config.TaskWorker.resthost = 'stefanovm2.cern.ch'`
         * `config.TaskWorker.dbinstance = 'dev'`
 
 
