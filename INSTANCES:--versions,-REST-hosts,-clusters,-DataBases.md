@@ -12,11 +12,21 @@
 
 2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev|private]`
 
-   * the way to indicate `REST host` and `DB instance` differs for CRABClient and TaskWorker (to limit code develpment effort)
-     * CRABClient : in crabConfig.py set config.General.instance to `host/instance` e.g. `'stefanovm2.cern.ch/dev'`
-     * TaskWorker : REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
-        * `config.TaskWorker.resthost = 'stefanovm2.cern.ch'`
-        * `config.TaskWorker.dbinstance = 'dev'`
+**CRAB CLIENT**
+* **NOTE** need keep compatibility with current situation where CRABClient users do not need to specify the CRAB service instance, in which case it defaults to "prod"
+* **THEREFORE** in CRABClient the restHost/dbInstance mode is activate via setting
+   * `config.General.instance = 'other'`
+   * in which case the configuration file must contain:
+      * `config.General.restHost = 'stefanovm.cern.ch` # or similar fqdn
+      * `config.General.dbInstance = one of [prod|preprod|dev] `
+
+**TASK WORKER**
+
+Here we can safely remove the `mode` configuation key and simply
+* TaskWorker : REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
+  * `config.TaskWorker.resthost = 'stefanovm2.cern.ch'`
+  * `config.TaskWorker.dbinstance = 'dev'`
+Or we can keep same as in CRABClient with the same set o pre-defined modes, including `other`
 
 
 ## Concepts and definitions
