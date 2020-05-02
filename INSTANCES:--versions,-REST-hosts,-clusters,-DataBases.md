@@ -10,7 +10,7 @@
  test | cmsweb-test2.cern.ch | dev
  dev  | cmsweb-test.cern.ch | dev
 
-2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev|private]`
+2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev]`
 
 **CRAB CLIENT**
 * **NOTE** need keep compatibility with current situation where CRABClient users do not need to specify the CRAB service instance, in which case it defaults to "prod"
