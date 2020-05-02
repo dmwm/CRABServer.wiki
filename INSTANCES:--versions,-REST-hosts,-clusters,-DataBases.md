@@ -28,6 +28,7 @@ Here we can safely remove the `mode` configuation key and simply
   * `config.TaskWorker.dbinstance = 'dev'`
 Or we can keep same as in CRABClient with the same set o pre-defined modes, including `other`
 
+---
 
 ## Concepts and definitions
 * CRABServer service is a REST interface to CRAB Oracle Data Base
@@ -139,22 +140,8 @@ config.TaskWorker.resturl = 'stefanovm.cern.ch'
 #### 1. CRAB Client
 Modify CRAB Client so that the submitter can select REST host and Data Base instance independently
 * be backward compatible with pre-2020 use (it is OK to break compatibility for K8s clusters)
-* do not introduce a new parameter, too much work
-* one possibility: allow `General.instance` to have the syntax: `resthost/dbinstance` supporting also nicknames. E.g. the following would be valid instances, with obvious meaning:
-```
-prod
-preprod
-test2/preprod
-cmsweb-test2.cern.ch/dev
-test2/dev
-stefanovm.cern.ch
-k8s/preprod
-```
-* formally `instance` has the format `a[.b.c][/i]` where `a, b, c` and `i` are alphabetic strings
-   * if `.b.c` is not present, `a` is interpreted as a nickname and matched against a table of known names which will indicate for each a REST host fqdn and a Data Base instance
-   * if `.b.c` is present, `a.b.c` is interpreted as the REST host fqdn
-   * if `/i` is not present the database instance is the one indicated in the table, or `dev` (default for unknown hosts)
-   * if `/i` is present, `i` is used as Data Base instance name
+* introduce `instance='other'` as a switch to allow specifying restHost and dbInstance
+* get rid of old `instance='private'` which in the end was a confusing way to allow a indicate restHost while forcing data base instance to `dev`
 
 #### 2. CRAB Task Worker
 Should do like for CrabClient, while taking advantage that here we have
