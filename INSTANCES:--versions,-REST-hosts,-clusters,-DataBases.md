@@ -65,9 +65,6 @@ In which case, do we still have an use for `cmsweb-test` and/or `cmsweb-dev` ?
 
 ## Implementation details and configurations as of April 2020
 
-### CRABServer i.e. CRAB REST interface aka CRAB REST Host
-* 
-
 ### CRABCache i.e. FileCache
 CrabClient and TaskWorker communicate via the Oracle CRAB DataBase (so need a REST hostname and a DB instance name), but the CRABClient also needs to upload a sandbox to be used in job submission. FOr this it uses a dedicated CRABCache service, which also has a REST interface. The URL to be used for the CRABCache file is obtained by querying the CRABServer REST. In other words, each CRABServer REST instance knows which CRABCache service should be used and communicates this to both CRAB Client and CRAB TaskWorker via the query
 ```
