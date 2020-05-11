@@ -12,6 +12,10 @@
 
 2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev]`
 
+* *QUESTION1*: Do we want to support all nicknames `test[1-6]` as pointing to `cmsweb-test[1-6]` and `dev` DB ?
+In which case, do we still have an use for `cmsweb-test` and/or `cmsweb-dev` ?
+* *QUESTION2*: Is it OK to have this table hardcoded in Client and TaskWorker ? Or do we want to have it in a file on the web, dowloaded when used, and thus able to change at any time ?
+
 **CRAB CLIENT**
 * **NOTE** need keep compatibility with current situation where CRABClient users do not need to specify the CRAB service instance, in which case it defaults to "prod"
 * **THEREFORE** in CRABClient the restHost/dbInstance mode is activate via setting
