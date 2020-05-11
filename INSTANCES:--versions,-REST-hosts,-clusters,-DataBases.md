@@ -76,6 +76,7 @@ https://cmsweb.cern.ch/crabserver/prod/info?subresource=backendurls
 ```
 
 ### CRABServer
+* each CRABServer host has a configuration file  `/data/srv/current/config/crabserver/config.py` which among other things has a way to indicate which "service cluster" this crabserver process will be part of (remember, there are multiple processes running on multiple hosts in the same service cluster), via the parameter `data.mode` which points to one particular section of the `data.extconfigurl` file where informations are kept about the CRABCache service to be used, ASO config, and HTCondor resources to be used.
 * the possible DataBase instances it can connect to are specified via the file `/data/srv/current/auth/crabserver/CRABServerAuth.py` which is not part of CRAB source code in this github repository but in principle is written ad-hoc for every machine where CRABServer is installed (see https://twiki.cern.ch/twiki/bin/view/CMSPublic/CMSCrabRESTInterface#Authentication_with_CERN_Oracle ). E.g. the CRAB REST production instance in cmsweb.cern.ch uses this (passwords have been removed)
 ```python
 import cx_Oracle as DB
