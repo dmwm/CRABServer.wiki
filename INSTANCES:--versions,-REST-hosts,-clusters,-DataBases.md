@@ -1,5 +1,5 @@
 ## Executive Summary
-* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base one of either 1. or 2. below:
+* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base as  **either** one of 1. or 2. below:
 1.  one of a small set of predefined nicknames : 
     
  nickname | REST host | DB instance
@@ -21,17 +21,20 @@
       * `config.General.dbInstance = one of [prod|preprod|dev] `
 
 **TASK WORKER**
-
+Do exactly like for CRABClient, but there is no default.
+Make things more clear by renaming config.TaskWorker.mode to config.TaskWorker.instance
+(use same name as in client "instance" to indicate a "service instance, i.e. a REST/DB/FileCache)
+with same list of predefined nicknames  [prod|preprod|dev|other]. And if set to `other`, will require:
 Here we can safely remove the `mode` configuation key and simply
-* TaskWorker : REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
-  * `config.TaskWorker.resthost = 'stefanovm2.cern.ch'`
-  * `config.TaskWorker.dbinstance = 'dev'`
-Or we can keep same as in CRABClient with the same set o pre-defined modes, including `other`
+* REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
+  * `config.TaskWorker.restHost = 'stefanovm2.cern.ch'`
+  * `config.TaskWorker.dbInstance = 'dev'`
 
 ---
 
 ## Concepts and definitions
 * CRABServer service is a REST interface to CRAB Oracle Data Base
+* A given REST service is usually a DNS alias for a set of actual hosts which implement load balance and HighAvailability. The external users only see the DNS alias which will be called restHost.
 * CRABServer runs inside CMSWEB framework, so it is part of a given CMSWEB cluster
   * Numerous CMSWEB clusters exist
     * cmsweb.cern.ch  aka main production one
@@ -58,6 +61,19 @@ Or we can keep same as in CRABClient with the same set o pre-defined modes, incl
 
 
 ## Implementation details and configurations as of April 2020
+
+### CRABServer i.e. CRAB REST interface aka CRAB REST Host
+* 
+
+### CRABCache i.e. FileCache
+CrabClient and TaskWorker communicate via the Oracle CRAB DataBase (so need a REST hostname and a DB instance name), but the CRABClient also needs to upload a sandbox to be used in job submission. FOr this it uses a dedicated CRABCache service, which also has a REST interface. The URL to be used for the CRABCache file is obtained by querying the CRABServer REST. In other words, each CRABServer REST instance knows which CRABCache service should be used and communicates this to both CRAB Client and CRAB TaskWorker via the query
+```
+https://<restHost>/crabserver/<dbInstance>/info?subresource=backendurls
+```
+e.g.
+```
+https://cmsweb.cern.ch/crabserver/prod/info?subresource=backendurls
+```
 
 ### CRABServer
 * the possible DataBase instances it can connect to are specified via the file `/data/srv/current/auth/crabserver/CRABServerAuth.py` which is not part of CRAB source code in this github repository but in principle is written ad-hoc for every machine where CRABServer is installed (see https://twiki.cern.ch/twiki/bin/view/CMSPublic/CMSCrabRESTInterface#Authentication_with_CERN_Oracle ). E.g. the CRAB REST production instance in cmsweb.cern.ch uses this (passwords have been removed)
