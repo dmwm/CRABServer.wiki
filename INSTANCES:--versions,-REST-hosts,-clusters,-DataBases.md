@@ -21,14 +21,13 @@
       * `config.General.dbInstance = one of [prod|preprod|dev] `
 
 **TASK WORKER**
-Do exactly like for CRABClient, but there is no default.
-Make things more clear by renaming config.TaskWorker.mode to config.TaskWorker.instance
-(use same name as in client "instance" to indicate a "service instance, i.e. a REST/DB/FileCache)
-with same list of predefined nicknames  [prod|preprod|dev|other]. And if set to `other`, will require:
-Here we can safely remove the `mode` configuation key and simply
-* REST host and DB instance will be indicated in two separate lines in configuration file. E.g.:
-  * `config.TaskWorker.restHost = 'stefanovm2.cern.ch'`
-  * `config.TaskWorker.dbInstance = 'dev'`
+* Do exactly like for CRABClient, but there is no default instance.
+* Make things more clear by renaming config.TaskWorker.mode to config.TaskWorker.instance
+* **THEREFORE** in TaskWOrker  the restHost/dbInstance mode is activate via setting
+   * `config.TaskWorker.instance = 'other'`
+   * in which case the configuration file must contain:
+      * `config.TaskWorker.restHost = 'stefanovm.cern.ch` # or similar fqdn
+      * `config.TaskWorker.dbInstance = one of [prod|preprod|dev] `
 
 ---
 
