@@ -47,6 +47,8 @@ In which case, do we still have an use for `cmsweb-test` and/or `cmsweb-dev` ?
     * cmsweb-test[1-6].cern.ch test (developers') clusters for application developers
       * cmsweb-test2.cern.ch is reserved for CRAB usage
     * private VM's like stefanovm.cern.ch or stefanovm2
+* One CMSWEB cluster is the interface to a particular service instance of CRAB. I.e. a full set of services which make it possible to submit, track, execute, bookkeep, one CRAB task.
+* REST server contains and serves informations about itself, the CRAB File Cache server, the HTCondor pool to use for submissions, who will be allowed to use credentials uploaded by users to myproxdy etc. Many such informations can change frequently and are thus stored in a remote, web-accessible, file divided in sections, one for each cluster.
 * Oracle Data Base has several instances, meaning "different data bases"
    * Production on CMS Production Oracle cluster `cmsr`
    * Preprod  on `devdb11` username: `cmsweb_analysis_preprod`
@@ -54,6 +56,7 @@ In which case, do we still have an use for `cmsweb-test` and/or `cmsweb-dev` ?
    * private like Stefano's or Diego's private DB's on `devdb11`
 * while Oracle DBA's usually refer to `cmsr` or `devdb11` as instances (again)
 * CRABClient allows to submit to a given 'CRAB instance' which means a given Data Base instance: global (i.e. production) or preprod or dev etc.
+
 ## History and evolving requirements
 * CRAB was developed at a time when it was easy to get multipl DB instances, but almost inconceivable to have more than two cmsweb clusters (cmsweb.cern.ch and cmsweb-testbed.cern.ch) therefore
    * one CRABServer REST instance is capable to connect to multiple DataBases, i.e. support multiple DB instances
