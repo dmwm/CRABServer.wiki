@@ -1,37 +1,38 @@
-## Executive Summary
-* CRABClient and TaskWorker will allow to indicate the REST endpoint to use to access CRAB data base as  **either** one of 1. or 2. below:
-1.  one of a small set of predefined nicknames : 
+## Summary
+* CRAB is a DataBase-centric service, various processes communicate via an Oracle DB and a File Cache service
+* We call SERVICE_INSTANCE one "CRAB service" i.e. a set or REST, DB, FileCache
+* The REST server offers access to the Oracle DB and points to the FileCache server in use for this SERVICE_INSTANCE
+* Multiple REST servers run behind a CMSWEB FrontEnd to provide load balance and high availability behind a common DNS alias which indicates one specific CMSWEB Cluster.
+* CRABClient, TaskWorker and Publisher are client of this SERVICE_INSTANCE, they need to use the same instance in order to have TW and Publisher process tasks submitted by that client. For this the relevant configuration parameters are:
+
+Service  | configuration parameter
+---------|-----------
+CRABClient | `config.General.instance`
+TaskWorker | `config.TaskWorker.instance`
+Publisher | `config.General.instance`
+
+* CRABClient, TaskWorker and Publisher will allow to indicate the REST endpoint to use to access CRAB data base as  one of a small set of predefined SERVICE_INSTANCES defined in CRABServer/src/python/ServerUtilities.py
     
- nickname | REST host | DB instance
+ instance | REST host | DB instance
  ---------|-----------|------------
  prod | cmsweb.cern.ch | prod
  preprod | cmsweb-testbed.cern.ch | preprod
  k8s | cmsweb-k8s-testbed.cern.ch | preprod
- test | cmsweb-test2.cern.ch | dev
- dev  | cmsweb-test.cern.ch | dev
+ other | none | none
 
-2.  one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev]`
+When SERVICE_INSTANCE is set to `other` the configuration must have one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev]`, this allows full flexibility in connecting pieces and moving server instances around. The parameters to use when picking **`instance='other'`** are
 
-* *QUESTION1*: Do we want to support all nicknames `test[1-6]` as pointing to `cmsweb-test[1-6]` and `dev` DB ?
-In which case, do we still have an use for `cmsweb-test` and/or `cmsweb-dev` ?
-* *QUESTION2*: Is it OK to have this table hardcoded in Client and TaskWorker ? Or do we want to have it in a file on the web, dowloaded when used, and thus able to change at any time ?
+Service  | REST host name | database name
+---------|-----------|----------------
+CRABClient | `config.General.restHost` | `config.General.dbInstance`
+TaskWorker | `config.TaskWorker.restHost` | `config.TaskWorker.dbInstance`
+Publisher | `config.General.restHost` | `config.General.dbInstance`
 
-**CRAB CLIENT**
-* **NOTE** need keep compatibility with current situation where CRABClient users do not need to specify the CRAB service instance, in which case it defaults to "prod"
-* **THEREFORE** in CRABClient the restHost/dbInstance mode is activate via setting
-   * `config.General.instance = 'other'`
-   * in which case the configuration file must contain:
-      * `config.General.restHost = 'stefanovm.cern.ch` # or similar fqdn
-      * `config.General.dbInstance = one of [prod|preprod|dev] `
 
-**TASK WORKER**
-* Do exactly like for CRABClient, but there is no default instance.
-* Make things more clear by renaming config.TaskWorker.mode to config.TaskWorker.instance
-* **THEREFORE** in TaskWOrker  the restHost/dbInstance mode is activate via setting
-   * `config.TaskWorker.instance = 'other'`
-   * in which case the configuration file must contain:
-      * `config.TaskWorker.restHost = 'stefanovm.cern.ch` # or similar fqdn
-      * `config.TaskWorker.dbInstance = one of [prod|preprod|dev] `
+
+
+**NOTE** CRABClient users do not need to specify the CRAB service instance, in which case it defaults to "prod"
+  * `instance` is instead a mandatory parameter for TaskWorker and Publisher 
 
 ---
 
