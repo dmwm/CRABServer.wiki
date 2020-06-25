@@ -24,7 +24,7 @@ As of now, unit tests are not executed for CRAB code, however, since same code t
 
 
 ------------------
-###### Work notes, review and adapt
+###### Internal notes, to be reviewed and added if needed
 DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27 all feed their results back to DMWM-WMCore-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
 
 Besides the pylint check, it also runs a pep8 scan
