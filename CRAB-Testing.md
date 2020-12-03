@@ -1,6 +1,12 @@
 This page describes CRABServer and CRABClient tests executed on each PR in corresponding GitHub repositories. The way in which CRABServer and CRABClient test are executed is identical, therefore the general approach how testing works will be explained without focusing on one specific repository. All needed files which are used in CRAB testing can be found in [CMSDOCKS Gitlab](https://gitlab.cern.ch/CMSDOCKS/dmwm/-/tree/master/crab_tests) repository.
 
-All test are executed as Docker containers in [DMWM Jenkins](https://cmssdt.cern.ch/dmwm-jenkins/). CRABServer tests configuration can be found at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABServer-PR-test/configure while CRABClient at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-test/configure. However, you will need to request access rights to view/edit it (you can do that by writing an email to Shahzad). All CRAB builds are kept for 7 days, maximum 50 builds in total. After new PR is created, Jenkins generates a report that has 4 sections: 1) Pylint; 2) Python3 compatibility; 3) Default; 4) Unit tests. Each of this section has an indication whether that test `passed` or `failed`. Below all sections are described in more detailed.
+All test are executed as Docker containers in [DMWM Jenkins](https://cmssdt.cern.ch/dmwm-jenkins/). CRABServer tests configuration can be found at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABServer-PR-test/configure while CRABClient at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-test/configure. However, you will need to request access rights to view/edit it (you can do that by writing an email to Shahzad). All CRAB builds are kept for 7 days, maximum 50 builds in total. After new PR is created, Jenkins generates a report that has 4 sections common to both CRABClient and CRABServer PR tests: 1) Pylint; 2) Python3 compatibility; 3) Default; 4) Unit tests. CRABClient has one additional section called `Functional tests` where functional tests are executed. Each of this section has an indication whether that test `passed` or `failed`. All tests feed their results back to DMWM-[CRABClient|CRABServer]-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
+
+DMWM-[CRABClient|CRABServer]-PR-test is responsible for testing Pull requests and then triggering all these other tests: DMWM-PR-unittests, DMWM-WMCore-PR-27, DMWM-WMCore-PR-pylint and finally aggregating all those results/artifacts and reporting back to the PR using a docker container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
+
+In addition to that, it also creates a PEP8 report for all python files that were changed in the PR
+
+Below all executed tests are described in more detailed.
 
 ## Pylint tests
 #### Pylint configuration
@@ -22,19 +28,21 @@ Pylint report in GitHub is divided into 3 sections:
 ## Unit tests
 As of now, unit tests are not executed for CRAB code, however, since same code to build the final report is used for WMCore and they do have unit tests executed, we have this section in the report as well. One can notice that this type of test always `pass` the test.
 
+## Functional tests
+As of now, functional tests are only executed on CRABClient repository. CRABClient is deployed directly from github and is used to executed various CRABClient commands to check if basic functionality (crab submit, crab status etc.) still works after changes made in PR.
 
-------------------
-###### Internal notes, to be reviewed and added if needed
-DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27 all feed their results back to DMWM-WMCore-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
+### Test name: CRAB Submit 
+**Purpose:** Test if `crab submit` works using different `CMSSW` releases.
 
-Besides the pylint check, it also runs a pep8 scan
+**Configuration:** 
+1. CMSSW releases: Test is being executed using multiple `CMSSW` releases. Releases can be managed/updated in Jenkins job configuration [page](https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-functionalTests/configure) under `Configuration Matrix` section. Identical tasks are being submitted to all provided releases and they are executed in parallel if there are enough free machines to run tests.
 
-DMWM-WMCore-pylint3 Analyze code base for python3 issues reported by pylint using a docker container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylint3WMCore.sh Which basically runs this check against the master/HEAD branch:
+**Implementation:** Once CRAB task is submitted, `crab status` command is being executed maximum 3 times in configured time intervals. If after checking task's status it is not `SUBMITTED`, then status is checked again after N seconds. 
 
-DMWM-WMCore-PR-test Responsible for testing Pull requests; including mark the PR as pending status using a docker container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestTestBegin.py
+**Result:** each submitted task is considered as one test, meaning that it has result `passed` or `failed`. Definition of terms if provided below:
 
-then triggering all these other tests: DMWM-PR-unittests, DMWM-WMCore-PR-27, DMWM-WMCore-PR-pylint
+1.Passed: both `crab submit` command and the submission to the grid succeeded, i.e. `dbStatus` variable is equal to `SUBMITTED`
 
-and finally aggregating all those results/artifacts and reporting back to the PR using a docker container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
+2.Failed: `dbStatus` variable is not equal to `SUBMITTED` because one of the following cases: `crab submit` command succeed but after checking task's status for maximum N times, task's status is still in `['HOLDING', 'QUEUED', 'NEW']`; `crab submit` command succeed but status of the task is not in `['HOLDING', 'QUEUED', 'NEW', 'SUBMITTED']`; status of the tasks cannot be checked because `crab status` command cannot be executed on the task.
 
-In addition to that, it also creates a PEP8 report for all python files that were changed in the PR, e.g.:
+If there is at least one task having status `failed`, then entire test is considered as `failed`. If there are any tasks that failed, in the final report table with given task information together with the link to the log file of that submission is provided.
