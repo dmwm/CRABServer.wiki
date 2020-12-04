@@ -28,7 +28,7 @@ Be aware that `CMS_Type = 'Test'` is used also by WMA
 
 3)
 besides what is reported, there's the matter of what/where is run
-CRAB uses a parameter in TaskWorker conifg [2]
+CRAB uses a parameter in TaskWorker config [2]
 ```
 config.TaskWorker.ActivitiesToRunEverywhere = ['hctest', 'hcdev']
 ```
