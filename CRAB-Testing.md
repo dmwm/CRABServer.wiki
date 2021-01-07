@@ -6,7 +6,6 @@ After new PR is created, Jenkins generates a report that has 4 sections common t
 
 DMWM-[CRABClient|CRABServer]-PR-test is responsible for testing Pull requests and then triggering all other subprojects tests and then finally aggregating all those results and reporting back to the PR using a docker container and running [this](https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py) script.
 
-Below all executed tests are described in more detailed.
 
 ## Pylint tests
 #### Pylint configuration
@@ -23,7 +22,6 @@ Pylint report in GitHub is divided into 3 sections:
 2. warnings - these are warnings and errors that that do not make pylint report to fail, i.e. following warnings: `['0511', '0703', '0613']`;
 3. comments to review - everything else what pylint report complains about are marked as comments.
 
-## Python3 compatibility tests
 
 ## Unit tests
 As of now, unit tests are not executed for CRAB code, however, since same code to build the final report is used for WMCore and they do have unit tests executed, we have this section in the report as well. One can notice that this type of test always `pass` the test.
