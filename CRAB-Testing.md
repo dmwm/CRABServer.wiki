@@ -1,6 +1,6 @@
 This page describes CRABServer and CRABClient tests executed on each PR in corresponding GitHub repositories. The way in which CRABServer and CRABClient test are executed is identical, therefore the general approach how testing works will be explained without focusing on one specific repository. All needed files which are used in CRAB testing can be found in [CMSDOCKS Gitlab](https://gitlab.cern.ch/CMSDOCKS/dmwm/-/tree/master/crab_tests) repository.
 
-All test are executed as Docker containers in [DMWM Jenkins](https://cmssdt.cern.ch/dmwm-jenkins/). CRABServer tests configuration can be found at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABServer-PR-test/configure while CRABClient at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-test/configure. However, you will need to request access rights to view/edit it (you can do that by writing an email to Shahzad). All CRAB builds are kept for 7 days, maximum 50 builds in total. 
+All test are executed as Docker containers in [DMWM Jenkins](https://cmssdt.cern.ch/dmwm-jenkins/). CRABServer tests configuration can be found at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABServer-PR-test/configure while CRABClient at https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-test/configure. However, you will need to request access rights to view/edit it (you can do that by writing an email to Shahzad). All CRAB jobs logs are kept for 7 days, maximum 50 jobs logs in total. 
 
 After new PR is created, Jenkins generates a report that has 4 sections common to both CRABClient and CRABServer PR tests: 1) Pylint; 2) Python3 compatibility; 3) Default; 4) Unit tests. CRABClient has one additional section called `Functional tests` where functional tests are executed. Each of this section has an indication whether that test `passed` or `failed`. All tests feed their results back to DMWM-[[CRABClient](https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABClient-PR-test/)|[CRABServer](https://cmssdt.cern.ch/dmwm-jenkins/job/DMWM-CRABServer-PR-test/)]-PR-test, which does a final analysis of the results and decides if PR passes or fails.
 
@@ -24,7 +24,7 @@ Pylint report in GitHub is divided into 3 sections:
 
 
 ## Unit tests
-As of now, unit tests are not executed for CRAB code, however, since same code to build the final report is used for WMCore and they do have unit tests executed, we have this section in the report as well. One can notice that this type of test always `pass` the test.
+As of now, unit tests are not executed for CRAB code, however, since same code to produce the final report is used for WMCore and they do have unit tests executed, we have this section in the report as well. One can notice that this type of test always `pass` the test.
 
 ## Functional tests
 As of now, functional tests are only executed on CRABClient repository. CRABClient is deployed directly from github and is used to executed various CRABClient commands to check if basic functionality (crab submit, crab status etc.) still works after changes made in PR.
