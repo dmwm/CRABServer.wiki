@@ -22,6 +22,12 @@ We decided to use S3 via the `boto3` python client, available both on py2 and py
 
 There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3.
 
+## Permissions/Protections
+AWS has a sophisticated [Identity and Access Management](https://aws.amazon.com/iam/) tool. But CERN implementation has nothing like that at the moment. We only have:
+* public objects, so public that not even CERN SSO will be required
+* private obejcts, so private that the master keys are needed
+* And for anything else, there's pre-signed URLs
+
 ## Contact and Support
 CERN IT Storage group has opened a dedicated [Mattermost channel](https://mattermost.web.cern.ch/it-dep/channels/crabcache-migration-to-s3) for us
 
@@ -33,42 +39,42 @@ A few useful links :
 ## CRABCache replacement
 ###  [Initial requirement list](https://docs.google.com/document/d/140baCLaz5dwDZaasCBBRZLF_3-fd1egBe0gRwtnKtBo/edit?usp=sharing)
 ### Design
- 1. we create a bucket called "CRABCache" . All objects will have an expiration time of 31 days. Initial size will be 10 TB
+1. we create a bucket called "CRABCache" . All objects will have an expiration time of 31 days. Initial size will be 10 TB
 1.  we keep the current limit at 120 MB per sandbox
 1.  there will be no user quota and we will deprecate the "crab purge" command
 1.  we will monitor (at low rate) usage by user and will take actions if needed, but expect that with a large enough storage container the system will self-regulate
+1. logs will initiallu be public **this is convenient, but not good. We should think of something[1]**
+1. sandboxes will be kept private
 1.  CRABServer will hold the keys as a K8s secret
-1.  CRABClient will ask the REST server for a presigned URL whenever it wants to upload a file
+1.  CRABClient and TaskWorker will ask the REST server for a presigned URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
+1. DAG_Bootstrap on schedd will find in the TASK DB a presigned key to download the sandbox
 
+[1] CRABserver, instead of sending a presigned URL to the client, could
+ fetch the object to memory and serve it to the client. In that case we have CMSWEB
+ authentication and username/role validation at hand. Something to be exlored, I do not
+ think we have examples ready in the code.
 
+### Details
+ we have a few use cases:
+           1. actions which require authentication (upload, download private user file)
+             this will happen by asking CRABSERVER (cmsweb authentication) and getting a
+             pre-signed URL with a short expiration time (10 min e.g.). The request to
+             crabserver will be a GET with the file name as argument.
+           2. crabserver or schedd tools can use the account (permanent) keys and do w/o
+               pre-signed URL's. In this case boto client is needed.
+           3. read-only access to non-sensitive files, where we may like to free the client
+             from the need to talk to CRABSERVER. We could generate a pre-signed URL which
+             does not expire (10y life time) which as simple as http://crabcache.s3.cern.ch/somefilename
+
+### Pending actions not captured in GH issue:
 * CRABCache replacement:
      Now a GH project: https://github.com/dmwm/CRABServer/projects/6
-     * Prajesh tested boto (AWS S3 python client) and looked into presigned URL's as
-        we discussed with CERN IT people. He's got a first test bucket from CERN and
-        started to put his hands into the CERN management tools, also wrote initial documentation.
-     * Prajesh looked into pre-signed URL's : he found out how to create use via boto
-         (updated in google doc). Turned out that CERN S3 is a bit different from AWS S3
-         and documentation is not good or missing, so this takes time.
-         Anyhow he has a simple way to do with boto3. We had some problems to make boto3
-         client works, but Dan VaDerSteer helped us to trace them to a bug in RH7 certificates
-         bundle that will not be fixed. Anyhow things work with python3 or CC8 out of the box,
-         and for SL7/CC7 we have the workaround to initialize boto client with verify=False.
-         We now have a dedicated Mattermost channel for comunication with CERN IT experts on this
-           https://mattermost.web.cern.ch/it-dep/channels/crabcache-migration-to-s3
-     * Prajesh's google doc now has working examples for all we need !
-          https://docs.google.com/document/d/1U8IJzS8WskUAaGU1A0n-QcH6FpZXM2iqz-16vN80yso/edit?usp=sharing
+    -16vN80yso/edit?usp=sharing
          ACTIONS:
             * Stefano will create crabserver API to get URL from file (GH .....)
-            * Prajesh will then add in that API the code to actually create the URL
             * Daina will work with Imran to put account keys into K8s secrets
             * Daina will replace current crabCache upload inside CRABClient with curl
                  https://github.com/dmwm/CRABClient/issues/4971
-            * we should aim to deprecate "crab purge" command and have a large enough
-               bucket in S3 that periodic object expiration will keep size under control
-               w/o any need for users to remove their file
-            * we also will not have a quota per user in the bucket. In case at some point
-               we can add monitoring of used space by user and send warning or whatever.
-               At worst we get a bigger storage container.
             * Prajesh will test the possibility of increasing container size w/o loosing content
                while we are using it (better if with no downtime, but we can have downtimes if neeeded)
      * we have a few use cases:
