@@ -1,3 +1,39 @@
+#  Using CERN S3 for CRAB
+This is a high level descriptions of the plan for integrating CERN S3 storage service into CRAB
+Detailed code changes are addressed in GH issues starting with
+* [Replacement of Crabcache service with S3 (server side)](https://github.com/dmwm/CRABServer/blob/master/src/script/Deployment/Publisher/PublisherConfig.py)
+* [Use of new S3-based Crabcache in CRABClient](https://github.com/dmwm/CRABClient/issues/4971)
+
+Initially we will use S3 to replace CRABCache. Later on we can look into extending use to store and server all logs which are now accessed on schedd's via htttp. Other uses may come up later.
+
+## Generalities
+
+[S3](http://cephdocs.s3-website.cern.ch) allows to create a storage container via OpenStack (size to be negotiated with CERN of course,
+ but several TB's are a no issue). This storage is part of CEPH and I/O is limited since there is
+ some kind of gateway. It is not like EOS where the server runs on the same host which has the disks, so they can provide GB/s (Dan VanDerSteer said). Access to this storage is via the same interface as Amazon Web Services S3 (or course).
+
+When we create the container we get a set of keys that we need to keep secret. Using those we can create buckets in the container and manage objects (files) in there. Key holder can decide if a bucket (or an object in a bucket) is public or private. Key holder can also create pre-signed URL's with an expiration time to make it easy for clients to e.g upload objects to a bucket.
+
+Objects can be stored as /dir1/dir2/../filename and those dirs can be used to list and count things, so we can keep track of use.
+
+More details and how-to's tailored for our case in [this](https://docs.google.com/document/d/1U8IJzS8WskUAaGU1A0n-QcH6FpZXM2iqz-16vN80yso/edit?usp=sharing) document from Prajesh
+
+We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
+
+There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3.
+
+## Contact and Support
+CERN IT Storage group has opened a dedicated Mattermot channel for us: https://mattermost.web.cern.ch/it-dep/channels/crabcache-migration-to-s3
+A few useful links from Dan Van Der Steer (head of CERN IT Storage groups):
+https://boto3.amazonaws.com/v1/documentation/api/1.9.185/guide/s3-presigned-urls.html
+https://pypi.org/project/boto/ there is 2.7 support
+https://docs.ceph.com/en/latest/radosgw/s3/
+
+## CRABCache replacement
+###  [Initial requirement list](https://docs.google.com/document/d/140baCLaz5dwDZaasCBBRZLF_3-fd1egBe0gRwtnKtBo/edit?usp=sharing)
+### Design
+ * 
+
 * CRABCache replacement:
      Now a GH project: https://github.com/dmwm/CRABServer/projects/6
      * Prajesh tested boto (AWS S3 python client) and looked into presigned URL's as
