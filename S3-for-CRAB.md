@@ -23,16 +23,23 @@ We decided to use S3 via the `boto3` python client, available both on py2 and py
 There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3.
 
 ## Contact and Support
-CERN IT Storage group has opened a dedicated Mattermot channel for us: https://mattermost.web.cern.ch/it-dep/channels/crabcache-migration-to-s3
-A few useful links from Dan Van Der Steer (head of CERN IT Storage groups):
-https://boto3.amazonaws.com/v1/documentation/api/1.9.185/guide/s3-presigned-urls.html
-https://pypi.org/project/boto/ there is 2.7 support
-https://docs.ceph.com/en/latest/radosgw/s3/
+CERN IT Storage group has opened a dedicated [Mattermost channel](https://mattermost.web.cern.ch/it-dep/channels/crabcache-migration-to-s3) for us
+
+A few useful links :
+* https://boto3.amazonaws.com/v1/documentation/api/1.9.185/guide/s3-presigned-urls.html
+* https://pypi.org/project/boto/ there is 2.7 support
+* https://docs.ceph.com/en/latest/radosgw/s3/
 
 ## CRABCache replacement
 ###  [Initial requirement list](https://docs.google.com/document/d/140baCLaz5dwDZaasCBBRZLF_3-fd1egBe0gRwtnKtBo/edit?usp=sharing)
 ### Design
- * 
+ 1. we create a bucket called "CRABCache" . All objects will have an expiration time of 31 days. Initial size will be 10 TB
+1.  we keep the current limit at 120 MB per sandbox
+1.  there will be no user quota and we will deprecate the "crab purge" command
+1.  we will monitor (at low rate) usage by user and will take actions if needed, but expect that with a large enough storage container the system will self-regulate
+1.  CRABServer will hold the keys as a K8s secret
+1.  CRABClient will ask the REST server for a presigned URL whenever it wants to upload a file
+
 
 * CRABCache replacement:
      Now a GH project: https://github.com/dmwm/CRABServer/projects/6
