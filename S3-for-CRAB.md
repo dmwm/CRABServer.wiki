@@ -1,10 +1,10 @@
 #  Using CERN S3 for CRAB
 This is a high level descriptions of the plan for integrating CERN S3 storage service into CRAB
-Detailed code changes are addressed in GH issues starting with
-* [Replacement of Crabcache service with S3 (server side)](https://github.com/dmwm/CRABServer/blob/master/src/script/Deployment/Publisher/PublisherConfig.py)
-* [Use of new S3-based Crabcache in CRABClient](https://github.com/dmwm/CRABClient/issues/4971)
 
-Initially we will use S3 to replace CRABCache. Later on we can look into extending use to store and server all logs which are now accessed on schedd's via htttp. Other uses may come up later.
+
+Initially we will use S3 to replace CRABCache as described in Wiki page: **[CRABCache replacement with S3](https://github.com/dmwm/CRABServer/wiki/CRABCache-replacement-with-S3)**
+
+Later on we can look into extending use to store and server all logs which are now accessed on schedd's via htttp. Other uses may come up later.
 
 ## Generalities
 
