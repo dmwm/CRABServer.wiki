@@ -43,28 +43,22 @@ A few useful links :
 1.  we keep the current limit at 120 MB per sandbox
 1.  there will be no user quota and we will deprecate the "crab purge" command
 1.  we will monitor (at low rate) usage by user and will take actions if needed, but expect that with a large enough storage container the system will self-regulate
-1. logs will initiallu be public **this is convenient, but not good. We should think of something[1]**
+1. logs will initially be public **this is convenient, but not good. We should think of something[1]**
 1. sandboxes will be kept private
-1.  CRABServer will hold the keys as a K8s secret
-1.  CRABClient and TaskWorker will ask the REST server for a presigned URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
-1. DAG_Bootstrap on schedd will find in the TASK DB a presigned key to download the sandbox
+1.  CRABServer will hold the keys via a Kubernetes secret
+1.  CRABClient and TaskWorker will ask the REST server for a pre-signed URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
+1. DAG_Bootstrap on schedd will find in the TASK DB a pre-signed URL to download the sandbox
 
-[1] CRABserver, instead of sending a presigned URL to the client, could
+**[1]** CRABserver, instead of sending a pre-signed URL to the client, could
  fetch the object to memory and serve it to the client. In that case we have CMSWEB
- authentication and username/role validation at hand. Something to be exlored, I do not
- think we have examples ready in the code.
+ authentication and username/role validation at hand. Something to be explored, I do not
+ think we have examples ready in the code. But there should already API's which do not query Oracle.
 
 ### Details
  we have a few use cases:
-           1. actions which require authentication (upload, download private user file)
-             this will happen by asking CRABSERVER (cmsweb authentication) and getting a
-             pre-signed URL with a short expiration time (10 min e.g.). The request to
-             crabserver will be a GET with the file name as argument.
-           2. crabserver or schedd tools can use the account (permanent) keys and do w/o
-               pre-signed URL's. In this case boto client is needed.
-           3. read-only access to non-sensitive files, where we may like to free the client
-             from the need to talk to CRABSERVER. We could generate a pre-signed URL which
-             does not expire (10y life time) which as simple as http://crabcache.s3.cern.ch/somefilename
+1. actions which require authentication (upload, download private user file)  this will happen by asking CRABSERVER (cmsweb authentication) and getting a pre-signed URL with a short expiration time (10 min e.g.). The request to crabserver will be a GET with the file name as argument.
+1. crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed.
+1. read-only access to non-sensitive files, where we may like to free the client from the need to talk to CRABSERVER. We could generate a pre-signed URL which does not expire (10y life time) which as simple as http://crabcache.s3.cern.ch/somefilename
 
 ### Pending actions not captured in GH issue:
 * CRABCache replacement:
