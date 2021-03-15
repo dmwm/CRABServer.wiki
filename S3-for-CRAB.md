@@ -77,8 +77,4 @@ prepared to review our use case with CERN IT Storage people (Dan Van der Ster an
 
 ### * CRABCache replacement is now  a GH project: https://github.com/dmwm/CRABServer/projects/6
 
-### Pending actions not captured in GH issues yet:
-
- * Daina : work with Imran to put account keys into K8s secrets
- * Prajesh : test the possibility of increasing container size w/o loosing content while we are using it (better if with no downtime, but we can have downtimes if neeeded)
   
