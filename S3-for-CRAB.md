@@ -79,8 +79,6 @@ prepared to review our use case with CERN IT Storage people (Dan Van der Ster an
 
 ### Pending actions not captured in GH issues yet:
 
- * Stefano: create crabserver API to get URL from file (GH .....)
  * Daina : work with Imran to put account keys into K8s secrets
- * Daina :  replace current crabCache upload inside CRABClient with curl  https://github.com/dmwm/CRABClient/issues/4971
  * Prajesh : test the possibility of increasing container size w/o loosing content while we are using it (better if with no downtime, but we can have downtimes if neeeded)
   
