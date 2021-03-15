@@ -40,8 +40,8 @@ conn = boto3.client('s3', endpoint_url=endpoint, verify=False)
 
 ## Permissions/Protections
 AWS has a sophisticated [Identity and Access Management](https://aws.amazon.com/iam/) tool. But CERN implementation has nothing like that at the moment. We only have:
-* public objects, so public that not even CERN SSO will be required
-* private obejcts, so private that the master keys are needed
+* public objects, they are so public that not even CERN SSO will be required to access
+* private obejcts, they are so private that the master keys are needed
 * And for anything else, there's pre-signed URLs
 
 ## Contact and Support
@@ -53,7 +53,9 @@ A few useful links :
 * https://docs.ceph.com/en/latest/radosgw/s3/
 
 ## CRABCache replacement
+Here is a link to
 ###  [Initial requirement list](https://docs.google.com/document/d/140baCLaz5dwDZaasCBBRZLF_3-fd1egBe0gRwtnKtBo/edit?usp=sharing)
+prepared to review our use case with CERN IT Storage people (Dan Van der Ster and Enirco Bocchi)
 ### Design
 1. we create a bucket called "CRABCache" . All objects will have an expiration time of 31 days. Initial size will be 10 TB
 1.  we keep the current limit at 120 MB per sandbox
@@ -71,46 +73,15 @@ A few useful links :
  authentication and username/role validation at hand. Something to be explored, I do not
  think we have examples ready in the code. But there should already API's which do not query Oracle.
 
-**[2]** crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed. But while boto is no problem (can be pip-installed on schedd's system python) distributing account private keys on all schedd's is not ideal
+**[2]** crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed. But while boto is no problem (can be pip-installed on schedd's system python), distributing account private keys on all schedd's is not ideal
 
-
-### Pending actions not captured in GH issue:
-* CRABCache replacement is now  a GH project: https://github.com/dmwm/CRABServer/projects/6
+### * CRABCache replacement is now  a GH project: https://github.com/dmwm/CRABServer/projects/6
     -16vN80yso/edit?usp=sharing
-         ACTIONS:
-            * Stefano will create crabserver API to get URL from file (GH .....)
-            * Daina will work with Imran to put account keys into K8s secrets
-            * Daina will replace current crabCache upload inside CRABClient with curl
-                 https://github.com/dmwm/CRABClient/issues/4971
-            * Prajesh will test the possibility of increasing container size w/o loosing content
-               while we are using it (better if with no downtime, but we can have downtimes if neeeded)
-     * we have a few use cases:
-           1. actions which require authentication (upload, download private user file)
-             this will happen by asking CRABSERVER (cmsweb authentication) and getting a
-             pre-signed URL with a short expiration time (10 min e.g.). The request to
-             crabserver will be a GET with the file name as argument.
-           2. crabserver or schedd tools can use the account (permanent) keys and do w/o
-               pre-signed URL's. In this case boto client is needed.
-           3. read-only access to non-sensitive files, where we may like to free the client
-             from the need to talk to CRABSERVER. We could generate a pre-signed URL which
-             does not expire (10y life time) which as simple as http://bucket1.s3.cern.ch/somefilename
-           4. We could also create a PUBLIC bucket in OpenStack , we need to find what this
-             means in terms of read-only, read/write etc. . It is then possible to move
-             a file from one bucket to another. If we can have a bucket where only CRAB can write
-             but everybody can read by file name (even if this only behind CERN SSO so currently
-             via web-browser, not script), it will be useful. In AWS it is also possible to
-             make a single file public within a private bucket. If this is possible also at
-             CERN we do not need an extra bucket, simply toggle the flag.
 
-       We need 1. We need boto But boto2/3 are already in our rpm's as dependencies of Rucio
-        client (via pip install). No problem !
-       We need 2. All fine
-       We need 3. and it is done and easy.  **Prajesh will verify that we can do with boto3 or
-         even if we can do w/o pre-signed URL**
+### Pending actions not captured in GH issues yet:
 
-       It is not clear if we have an use for a public bucket (4.) since we need the simple
-        url as first thing anyhow, but maybe once this is all done we can add a public
-        bucket where to send all logs that now waste space on schedd disks.
-
-     * ACTION: WE NEED TO FIND A PLACE FOR THIS PLAN. GH issue ? GH project ? GH Wiki ? Twiki ?
-         Will try a GH Wiki as a start. On Stefano
+ * Stefano: create crabserver API to get URL from file (GH .....)
+ * Daina : work with Imran to put account keys into K8s secrets
+ * Daina :  replace current crabCache upload inside CRABClient with curl  https://github.com/dmwm/CRABClient/issues/4971
+ * Prajesh : test the possibility of increasing container size w/o loosing content while we are using it (better if with no downtime, but we can have downtimes if neeeded)
+  
