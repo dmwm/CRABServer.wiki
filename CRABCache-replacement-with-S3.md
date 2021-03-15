@@ -1,11 +1,10 @@
-# CRABCache replacement is now  a GH project:  
-**https://github.com/dmwm/CRABServer/projects/6**
+# Action items and details are tracked as a **[GH project](https://github.com/dmwm/CRABServer/projects/6)**
 
 Here is a link to
  **[Initial requirement list](https://docs.google.com/document/d/140baCLaz5dwDZaasCBBRZLF_3-fd1egBe0gRwtnKtBo/edit?usp=sharing)**
 prepared to review our use case with CERN IT Storage people (Dan Van der Ster and Enirco Bocchi)
 
-General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) in **https://github.com/dmwm/CRABServer/wiki/S3-for-CRAB**
+General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and notes about S3 use are in **[S3 fro CRAB](https://github.com/dmwm/CRABServer/wiki/S3-for-CRAB)**
 
 ### Design
 1. we create a bucket called "CRABCache" . All objects will have an expiration time of 31 days. Initial size will be 10 TB
