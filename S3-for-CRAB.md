@@ -47,12 +47,15 @@ A few useful links :
 1. sandboxes will be kept private
 1.  CRABServer will hold the keys via a Kubernetes secret
 1.  CRABClient and TaskWorker will ask the REST server for a pre-signed URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
-1. DAG_Bootstrap on schedd will find in the TASK DB a pre-signed URL to download the sandbox
+1. DAG_Bootstrap on schedd will find in the TASK DB a pre-signed URL to download the sandbox **[2]**
+1. read-only access to non-sensitive files, where we may like to free the client from the need to talk to CRABSERVER. We could generate a pre-signed URL which does not expire (10y life time) which as simple as http://crabcache.s3.cern.ch/somefilename. But since those files will be accessible to the full world, it is unclear if we have anything that is safe to expose this way. To be reviews if ad when CERN puts SSO in front of S3.
 
 **[1]** CRABserver, instead of sending a pre-signed URL to the client, could
  fetch the object to memory and serve it to the client. In that case we have CMSWEB
  authentication and username/role validation at hand. Something to be explored, I do not
  think we have examples ready in the code. But there should already API's which do not query Oracle.
+
+**[2]** crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed. But while boto is no problem (can be pip-installed on schedd's system python) distributing account private keys on all schedd's is not ideal
 
 ### Details
  we have a few use cases:
