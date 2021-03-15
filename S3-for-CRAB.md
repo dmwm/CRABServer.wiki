@@ -20,7 +20,20 @@ More details and how-to's tailored for our case in [this](https://docs.google.co
 
 We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
 
-There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3.
+There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3. Example
+```
+$ # prepare a file with the secrets:
+$ cat credentials
+[default]
+aws_access_key_id = <put you key here without “ ” >
+aws_secret_access_key = <access key>
+$ export AWS_SHARED_CREDENTIALS_FILE=credentials
+```
+Then in python
+```
+endpoint='https://s3.cern.ch'
+conn = boto3.client('s3', endpoint_url=endpoint, verify=False)
+```
 
 ## Permissions/Protections
 AWS has a sophisticated [Identity and Access Management](https://aws.amazon.com/iam/) tool. But CERN implementation has nothing like that at the moment. We only have:
@@ -57,15 +70,9 @@ A few useful links :
 
 **[2]** crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed. But while boto is no problem (can be pip-installed on schedd's system python) distributing account private keys on all schedd's is not ideal
 
-### Details
- we have a few use cases:
-1. actions which require authentication (upload, download private user file)  this will happen by asking CRABSERVER (cmsweb authentication) and getting a pre-signed URL with a short expiration time (10 min e.g.). The request to crabserver will be a GET with the file name as argument.
-1. crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed.
-1. read-only access to non-sensitive files, where we may like to free the client from the need to talk to CRABSERVER. We could generate a pre-signed URL which does not expire (10y life time) which as simple as http://crabcache.s3.cern.ch/somefilename
 
 ### Pending actions not captured in GH issue:
-* CRABCache replacement:
-     Now a GH project: https://github.com/dmwm/CRABServer/projects/6
+* CRABCache replacement is now  a GH project: https://github.com/dmwm/CRABServer/projects/6
     -16vN80yso/edit?usp=sharing
          ACTIONS:
             * Stefano will create crabserver API to get URL from file (GH .....)
