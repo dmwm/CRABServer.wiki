@@ -16,7 +16,7 @@ When we create the container we get a set of keys that we need to keep secret. U
 
 Objects can be stored as /dir1/dir2/../filename and those dirs can be used to list and count things, so we can keep track of use.
 
-More details and how-to's tailored for our case in [this](https://docs.google.com/document/d/1U8IJzS8WskUAaGU1A0n-QcH6FpZXM2iqz-16vN80yso/edit?usp=sharing) document from Prajesh
+**More details and how-to's tailored for our case in [this document](https://docs.google.com/document/d/1U8IJzS8WskUAaGU1A0n-QcH6FpZXM2iqz-16vN80yso/edit?usp=sharing)  from Prajesh**
 
 We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
 
@@ -76,7 +76,6 @@ prepared to review our use case with CERN IT Storage people (Dan Van der Ster an
 **[2]** crabserver or schedd tools can use the account (permanent) keys and do w/o pre-signed URL's. In this case boto client is needed. But while boto is no problem (can be pip-installed on schedd's system python), distributing account private keys on all schedd's is not ideal
 
 ### * CRABCache replacement is now  a GH project: https://github.com/dmwm/CRABServer/projects/6
-    -16vN80yso/edit?usp=sharing
 
 ### Pending actions not captured in GH issues yet:
 
