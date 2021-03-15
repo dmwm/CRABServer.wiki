@@ -20,7 +20,9 @@ More details and how-to's tailored for our case in [this](https://docs.google.co
 
 We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
 
-There is a problem on py2 on sl7 with certificate validation, so we will stay with `validation=False` when creating boto client until we move to python3. Example
+####   Note about python2 on SL7
+
+There is a problem on py2 on sl7 with certificate validation, so we will stay with `verify=False` when creating boto client until we move to python3. Example:
 ```
 $ # prepare a file with the secrets:
 $ cat credentials
@@ -31,6 +33,7 @@ $ export AWS_SHARED_CREDENTIALS_FILE=credentials
 ```
 Then in python
 ```
+import boto3
 endpoint='https://s3.cern.ch'
 conn = boto3.client('s3', endpoint_url=endpoint, verify=False)
 ```
