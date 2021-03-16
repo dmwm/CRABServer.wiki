@@ -8,11 +8,17 @@ Later on we can look into extending use to store and server all logs which are n
 
 ## Generalities
 
-[S3](http://cephdocs.s3-website.cern.ch) allows to create a storage container via OpenStack (size to be negotiated with CERN of course,
- but several TB's are a no issue). This storage is part of CEPH and I/O is limited since there is
+[S3](http://cephdocs.s3-website.cern.ch) allows to create a storage container via OpenStack. We ask for a storage quota in our OpenStack project and size has to be negotiated with CERN of course, but several TB's are a no issue)
+This storage is part of CEPH and I/O is limited since there is
  some kind of gateway. It is not like EOS where the server runs on the same host which has the disks, so they can provide GB/s (Dan VanDerSteer said). Access to this storage is via the same interface as Amazon Web Services S3 (or course).
 
-When we create the container we get a set of keys that we need to keep secret. Using those we can create buckets in the container and manage objects (files) in there. Key holder can decide if a bucket (or an object in a bucket) is public or private. Key holder can also create pre-signed URL's with an expiration time to make it easy for clients to e.g upload objects to a bucket.
+**NOTE**: with OpenStack we create storage containers and give them a name. We can later access those with boto client
+and in there those containers are mapped to "buckets" with same name.
+
+For our OpenStack project we can get a set of keys that we need to keep secret. Using those we can create buckets
+inside our storage.the container and manage objects (files) in there. Key holder can decide if a bucket (or an object in a bucket) is public or private. Key holder can also create pre-signed URL's with an expiration time to make it easy for clients to e.g upload objects to a bucket.
+
+**Note**: even if we create multiple buckets, we manage them with the same set of keys and they must all fit into same overall storage quota. We can not set size limit on different buckets unless we put them in different OpenStack projects. 
 
 Objects can be stored as /dir1/dir2/../filename and those dirs can be used to list and count things, so we can keep track of use.
 
