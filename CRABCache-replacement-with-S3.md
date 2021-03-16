@@ -7,7 +7,7 @@ prepared to review our use case with CERN IT Storage people (Dan Van der Ster an
 General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and notes about S3 use are in **[S3 for CRAB](https://github.com/dmwm/CRABServer/wiki/S3-for-CRAB)**
 
 ### Design
-1. we create a few buckets called "CRABCacheProd", "CRABCachePreprod" etc.. All objects will have an expiration time of 31 days. Initial size will be 10 TB
+1. we create a few buckets called "CRABCacheProd", "CRABCachePreprod" etc.. All objects will have an expiration time of 31 days. 
 1.  we keep the current limit at 120 MB per sandbox
 1.  there will be no user quota and we will deprecate the "crab purge" command
 1.  we will monitor (at low rate) usage by user and will take actions if needed, but expect that with a large enough storage container the system will self-regulate
