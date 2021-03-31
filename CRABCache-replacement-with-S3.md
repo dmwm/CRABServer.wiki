@@ -28,10 +28,7 @@ we will have this structure:
 CRABCacheProd/<username>/sanboxes/<sandboxid>
 CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 ```
-* sandboxes will be uploaded as before using as name a hash which identify unique tarballs so that CRABClient can check existing sandboxid's to decide if to reuse, or upload new one.
+* sandboxes will be uploaded as before using as name a hash which identify unique tarballs. CRABServer REST will check if it exists already in the bucket before handing a PreSignedURL to the Client so that useless uploads can be skipped (as it happens now)
 * debugfile tarball is unique to each task and will be uploaded once
 * client and taskworker logs are uinique to each task and will be overwritten every time
 
-### OPEN QUESTION
-in the old CRABCache the CRABClient always uploads the sandbox, the REST takes on itself to check if it exists already and in case close the http call w/o processing the input file, effectively preventing the uploads.
-Do we want to try the same (note that here upload is two steps 1. get http parmas from CRABServer 2. use those to make a POST to S3) ? Or do we delegate to client to check if the upload can be skipped ?
