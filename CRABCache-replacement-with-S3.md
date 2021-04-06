@@ -33,3 +33,5 @@ CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 * debugfile tarball is unique to each task and will be uploaded once
 * client and taskworker logs are uinique to each task and will be overwritten every time
 
+## **TO DO**
+Need to think carefully about how we will switch this production and make sure there's needed hooks to do it gradually and transparently
