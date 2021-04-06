@@ -15,7 +15,7 @@ General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and n
 1. All objects will be private
 1. CRABServer will hold the keys via a Kubernetes secret
 1. operators can use something like Ansible Vault to access keys in a safe way for testing/debugging/devel. from  lxplus.
-1. eventually it will be good to have all operations done via CRABServer REST API's so we can do via browser using CMSWEB auth.
+1. All operations will be done via CRABServer REST API's so we can do via browser using CMSWEB auth.
 1.  CRABClient and TaskWorker will ask the REST server for a pre-signed URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
 1. for downloads CRABserver will fetch the object to memory and serve it to the client. So we have CMSWEB
  authentication and username/role validation at hand. 
