@@ -6,6 +6,10 @@ prepared to review our use case with CERN IT Storage people (Dan Van der Ster an
 
 General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and notes about S3 use are in **[S3 for CRAB](https://github.com/dmwm/CRABServer/wiki/S3-for-CRAB)**
 
+## **TO DO**
+* Need to think carefully about how we will switch this production and make sure there's needed hooks to do it gradually and transparently
+* debug files are currently saved "like a sandbox" with horrible hash etc. Shall we keep, or take this change to move to a humnaly named, task-specific, file ?
+
 ### Design
 1. we create a few buckets called "CRABCacheProd", "CRABCachePreprod" etc.. All objects will have an expiration time of 31 days. 
      * Each CRABServer REST instance (host) will point to one such bucket, selected via the `mode` switch in [RESTConfig json](https://gitlab.cern.ch/crab3/CRAB3ServerConfig/blob/master/cmsweb-rest-config.json)
@@ -37,6 +41,3 @@ CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 * sandboxes will be uploaded as before using as name a hash which identify unique tarballs. CRABServer REST will check if it exists already in the bucket before handing a PreSignedURL to the Client so that useless uploads can be skipped (as it happens now)
 * debugfile tarball is unique to each task and will be uploaded once
 * client and taskworker logs are uinique to each task and will be overwritten every time
-
-## **TO DO**
-Need to think carefully about how we will switch this production and make sure there's needed hooks to do it gradually and transparently
