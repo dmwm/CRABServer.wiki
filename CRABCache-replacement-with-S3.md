@@ -8,7 +8,7 @@ General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and n
 
 ## **TO DO**
 * Need to think carefully about how we will switch this production and make sure there's needed hooks to do it gradually and transparently
-* debug files are currently saved "like a sandbox" with horrible hash etc. Shall we keep, or take this change to move to a humnaly named, task-specific, file ?
+* debug files are currently saved "like a sandbox" with horrible hash etc. Shall we keep, or take this change to move to a humnaly named, task-specific, file ? They are currently uploaded before task name is available, so it takes a bit of work to change
 
 ### Design
 1. we create a few buckets called "CRABCacheProd", "CRABCachePreprod" etc.. All objects will have an expiration time of 31 days. 
