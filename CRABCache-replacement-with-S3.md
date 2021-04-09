@@ -17,9 +17,14 @@ General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and n
 1. operators can use something like Ansible Vault to access keys in a safe way for testing/debugging/devel. from  lxplus.
 1. All operations will be done via CRABServer REST API's so we can do via browser using CMSWEB auth.
 1.  CRABClient and TaskWorker will ask the REST server for a pre-signed URL whenever they want to upload a file and will then do an HTTP POST (e.g. via curl)
-1. for downloads CRABserver will fetch the object to memory and serve it to the client. So we have CMSWEB
- authentication and username/role validation at hand. 
+1. Downloads will also be done via  CRABServer REST API's so we have CMSWEB  authentication and username/role validation at hand.
+1. We will support two kind of file access:
+   1. "retrieve" : CRABServer will fetch the object to memory and serve it to the client
+   1. "download" : CRABServer will return to the client a PreSigned URL to fetch the file
+1. download PreSignedUrl will have a short expiration for sandboxes (and only handed to owner or operators)
+1. download PreSignedUrls for logs can have last 1 month and shared around by users as they see fit.
 1. read-only access to non-sensitive files. since those files will be accessible to the full world, it is unclear if we have anything that is safe to expose this way. To be reviews if ad when CERN puts SSO in front of S3.
+
 
 ### Bucket organization
 see [S3 guide Organizing Objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html) 
