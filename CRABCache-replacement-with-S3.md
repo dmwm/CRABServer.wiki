@@ -9,7 +9,7 @@ General ideas for using S3 in CRAB (possibly beyond CRABCache replacement) and n
 ## **TO DO**
 * Need to think carefully about how we will switch this production and make sure there's needed hooks to do it gradually and transparently
 * debug files are currently saved "like a sandbox" with horrible hash etc. Shall we keep, or take this change to move to a humnaly named, task-specific, file ? They are currently uploaded before task name is available, so it takes a bit of work to change.
-Decided to keep as it was. Too dangerous to have a race with TW. To make access easier can possibly add a call after task was submitted to copy the object to a different S3 one.
+Decided to keep as it was. Too dangerous to have a race with TW. To make access easier can possibly add a call after task was submitted to copy the object to a different S3 one [hint](https://stackoverflow.com/questions/32501995/boto3-s3-renaming-an-object-using-copy-object), or simply upload again as a debugiles object
 
 ### Design
 1. we create a few buckets called "CRABCacheProd", "CRABCachePreprod" etc.. All objects will have an expiration time of 31 days. 
@@ -42,3 +42,9 @@ CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 * sandboxes will be uploaded as before using as name a hash which identify unique tarballs. CRABServer REST will check if it exists already in the bucket before handing a PreSignedURL to the Client so that useless uploads can be skipped (as it happens now)
 * debugfile tarball is unique to each task and will be uploaded once
 * client and taskworker logs are uinique to each task and will be overwritten every time
+
+## Implementation
+https://github.com/dmwm/CRABServer/blob/463664e65a7762acb989ae98feb80ef01aebd71e/src/python/CRABInterface/RESTCache.py#L30-L71
+
+## Utility functions
+https://github.com/dmwm/CRABServer/blob/463664e65a7762acb989ae98feb80ef01aebd71e/src/python/ServerUtilities.py#L596-L608
