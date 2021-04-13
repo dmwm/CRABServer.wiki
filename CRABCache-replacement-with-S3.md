@@ -47,4 +47,4 @@ CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 https://github.com/dmwm/CRABServer/blob/bfad557db2d7174b3499098af0848681beb180de/src/python/CRABInterface/RESTCache.py#L30-L71
 
 ## Utility functions
-https://github.com/dmwm/CRABServer/blob/463664e65a7762acb989ae98feb80ef01aebd71e/src/python/ServerUtilities.py#L596-L608
+https://github.com/dmwm/CRABServer/blob/2555e84a4dd39c4e292b4cf76362ad60f5a00a2f/src/python/ServerUtilities.py#L596-L608
