@@ -44,7 +44,7 @@ CRABCacheProd/<username>/<taskname>/[ClientLog.txt|TWLog.txt|DebugFiles.tgz]
 * client and taskworker logs are uinique to each task and will be overwritten every time
 
 ## Implementation
-https://github.com/dmwm/CRABServer/blob/463664e65a7762acb989ae98feb80ef01aebd71e/src/python/CRABInterface/RESTCache.py#L30-L71
+https://github.com/dmwm/CRABServer/blob/bfad557db2d7174b3499098af0848681beb180de/src/python/CRABInterface/RESTCache.py#L30-L71
 
 ## Utility functions
 https://github.com/dmwm/CRABServer/blob/463664e65a7762acb989ae98feb80ef01aebd71e/src/python/ServerUtilities.py#L596-L608
