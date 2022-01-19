@@ -17,7 +17,7 @@ Publisher | `config.General.instance`
  ---------|-----------|------------
  prod | cmsweb.cern.ch | prod
  preprod | cmsweb-testbed.cern.ch | preprod
- k8s | cmsweb-k8s-testbed.cern.ch | preprod
+ dev | cmsweb-test2.cern.ch | dev
  other | none | none
 
 When SERVICE_INSTANCE is set to `other` the configuration must have one pair of strings indicating the REST host fqdn **and** the DB instance `[prod|preprod|dev]`, this allows full flexibility in connecting pieces and moving server instances around. The parameters to use when picking **`instance='other'`** are
