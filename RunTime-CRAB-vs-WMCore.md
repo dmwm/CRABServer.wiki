@@ -29,8 +29,11 @@ References:
      2. the _start environment_ + SCRAM env. [3]
 
 [1] this needs to be developed (small adaptation of WMCore's submit.sh see https://github.com/dmwm/WMCore/issues/10257 )
+
 [2] currently done using WMCore's `Scram()` with `cleanEnv=True` (the default) - ALL OK
+
 [3a] currently done in WMCore by forking a process in the _wrapper environment_ where the first action is `unset PYTHONPATH`
+
 [3b] currently done in CRAB by `Scram(cleanEnv=True)`  + a few ad-hoc env. var. (like `X509_USER_PROXY`) 
 
 ## Needs
