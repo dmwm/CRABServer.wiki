@@ -35,7 +35,10 @@ References:
 
 ## Needs
 [1] IMHO should be done. Period.
+
 [2] is fine
+
 [3a] I think that `unset PYTHONPATH` is fragile and it would be better to have an 'unset' command for COMP which can be upgraded as needed in the future w/o touching the wrappers code (a bit like `scram unsetenv`)
+
 [3b] At this point is clear that it is wrong and I think that we need to replace with [3a] but would prefer to have the `unsetenv` also to minimize/eliminate any place in CRAB where we replicate "what WMA does" instead of "using WMA code".
  
