@@ -32,7 +32,7 @@ References:
 
 [2] currently done using WMCore's `Scram()` with `cleanEnv=True` (the default) - ALL OK
 
-[3a] currently done in WMCore by forking a process in the _wrapper environment_ where the first action is `unset PYTHONPATH`
+[3a] currently done in WMCore by forking a process in the _wrapper environment_ where the first action is `unset PYTHONPATH`and "the second" is `cmsenv`
 
 [3b] currently done in CRAB by `Scram(cleanEnv=True)`  + a few ad-hoc env. var. (like `X509_USER_PROXY`) 
 
@@ -43,5 +43,4 @@ References:
 
 [3a] I think that `unset PYTHONPATH` is fragile and it would be better to have an 'unset' command for COMP which can be upgraded as needed in the future w/o touching the wrappers code (a bit like `scram unsetenv`)
 
-[3b] At this point is clear that it is wrong and I think that we need to replace with [3a] but would prefer to have the `unsetenv` also to minimize/eliminate any place in CRAB where we replicate "what WMA does" instead of "using WMA code".
- 
+[3b] At this point is clear that it is wrong and I think that we need to replace with something like [3a] but would prefer to have the `unsetenv` also to minimize/eliminate any place in CRAB where we replicate "what WMA does" instead of "using WMA code". I would also much rather have a way to customize the env in `Scram()` then fork a process where I do `unset + cmsrel + cmsenv`.. but need to hear from WMCore developers before proposing changes to Scram.
