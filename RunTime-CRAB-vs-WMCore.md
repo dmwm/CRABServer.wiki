@@ -10,6 +10,8 @@ References:
 ## Design
 * Jobs start in a singularity image prepared by the gWMS pilot
 * Jobs use the classAd REQUIRED_OS to tell gWMS which image to start
+ * this is to decide `rhel6` vs `rhel7` etc. so is going to be `el8` for all CMSSW_12 and up
+* Jobs use `TARGET_ARCH` to select the "hardware" e.g. x86 vs. ppc vs arm etc.
 * Jobs will find in the image the env setup by the pilot plus whatever site deemed useful/needed locally: the job _start environment_
 * jobs will run the WMA/CRAB wrapper scripts in the _start environment_ AFTER having sourced the correct COMP environment for that image (i.e. OS + arch) from /cvmfs/cms.cern.ch/COMP ( _wrapper environment_)
 * Jobs will run the payload in the _start environment_ AFTER having setup SCRAM environment. i.e. mimicking what a user would do:
