@@ -34,7 +34,7 @@ References:
 
 [2] currently done using WMCore's `Scram()` with `cleanEnv=True` (the default) - ALL OK
 
-[3a] currently done in WMCore by forking a process in the _wrapper environment_ where the first action is `unset PYTHONPATH`and "the second" is `cmsenv`
+[3a] currently done in WMCore by forking a process in the _wrapper environment_ where the first action is `unset PYTHONPATH` (used for removing [WMCore.zip](https://github.com/dmwm/WMCore/blob/a02c3634c436716f4f5e6847a22bfa200eab94c1/etc/submit.sh#L183) from the python path. we may need to do something similar, since we are doing something [similar](https://github.com/dmwm/CRABServer/blob/f608e7ebcfde7b9bd39dc213ec1be9dce8380093/scripts/CMSRunAnalysis.sh#L126) ) and "the second" is `cmsenv`
 
 [3b] currently done in CRAB by `Scram(cleanEnv=True)`  + a few ad-hoc env. var. (like `X509_USER_PROXY`) 
 
