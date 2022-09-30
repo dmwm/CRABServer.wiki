@@ -103,6 +103,6 @@ SCRIPT DEFER 4 30300 PRE  Job101 dag_bootstrap.sh
 SCRIPT DEFER 4 30600 PRE  Job102 dag_bootstrap.sh
 ...
 ```
-
+   * www
       * so the time when each PreJob runs, and hence when actual job is submitted to the global pool, is predefined at task start.
       * if DAGMAN is restarted for any reason (machine reboot, schedd restart etc.), DAGMAN is also restarted and all PreJobs for non-completed jobs are executed again. Those "past due" are then submitted immediately (the code in the PreJob finds out that there is no need to defer), but the ones still to be submitted are deferred and now they are deferred by the amount initially specified but at this point from the current (latest) DAGMAN start
