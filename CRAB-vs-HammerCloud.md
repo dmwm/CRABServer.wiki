@@ -83,3 +83,26 @@ and here is the code, which is all in all clear enough
 https://github.com/dmwm/CRABServer/blob/32066a9248142e7851ebf9ebe0dd12f95679bef4/src/python/TaskWorker/Actions/DagmanCreator.py#L581-L599
 
 https://github.com/dmwm/CRABServer/blob/32066a9248142e7851ebf9ebe0dd12f95679bef4/src/python/TaskWorker/Actions/PreJob.py#L489-L506
+
+   * Important details:
+      * all the work happens in PreJob context
+      * at task start time, when DAGMAN starts, **all** PreJobs are executed quickly. The code in PreJob.py simply returns from all but the first of them with `status=4` which asks DAGMAN to be deferred. The printout of from PreJob.py is only informational and the deferred time computed inside it is irrelevant
+      * deferred PreJobs are executed again by DAGMAN after the delay indicated in the DAG configuration (`SPOOL_DIR/RunJobs.dag`)
+      * relevant (trimmed) lines from `RunJobs.dag` in a real example:
+```
+SCRIPT DEFER 4 300 PRE  Job1 dag_bootstrap.sh
+SCRIPT DEFER 4 600 PRE  Job2 dag_bootstrap.sh
+SCRIPT DEFER 4 900 PRE  Job3 dag_bootstrap.sh
+SCRIPT DEFER 4 1200 PRE  Job4 dag_bootstrap.sh
+SCRIPT DEFER 4 1500 PRE  Job5 dag_bootstrap.sh
+SCRIPT DEFER 4 1800 PRE  Job6 dag_bootstrap.sh
+SCRIPT DEFER 4 2100 PRE  Job7 dag_bootstrap.sh
+...
+SCRIPT DEFER 4 30000 PRE  Job100 dag_bootstrap.sh
+SCRIPT DEFER 4 30300 PRE  Job101 dag_bootstrap.sh
+SCRIPT DEFER 4 30600 PRE  Job102 dag_bootstrap.sh
+...
+```
+
+      * so the time when each PreJob runs, and hence when actual job is submitted to the global pool, is predefined at task start.
+      * if DAGMAN is restarted for any reason (machine reboot, schedd restart etc.), DAGMAN is also restarted and all PreJobs for non-completed jobs are executed again. Those "past due" are then submitted immediately (the code in the PreJob finds out that there is no need to defer), but the ones still to be submitted are deferred and now they are deferred by the amount initially specified but at this point from the current (latest) DAGMAN start
