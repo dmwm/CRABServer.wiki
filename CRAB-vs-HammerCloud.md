@@ -66,7 +66,7 @@ https://github.com/dmwm/CRABServer/blob/32066a9248142e7851ebf9ebe0dd12f95679bef4
 # slow job release
 for HammerCloud CRAB can release jobs in a task slowly so that they are hopefully executed in a constant flow at the sites, rather than all at the same time in O(100) job bunches
 
-In a nutshell
+## In a nutshell
 * standard operations: users submits a 100-job tasks, 100jobs are queued in HTCondor "asap" via a quick succession of `condor_submit` (this is done by DAGMAN)
 * slow release: user specifies in `crabConfig.py` this line `config.Debug.extraJDL=['+CRAB_JobReleaseTimeout=Nsec']` where Nsec is an integer indicating a number of seconds
   * Then (still via DAGMAN, inserting a delay in each DAG node):
@@ -84,7 +84,7 @@ https://github.com/dmwm/CRABServer/blob/32066a9248142e7851ebf9ebe0dd12f95679bef4
 
 https://github.com/dmwm/CRABServer/blob/32066a9248142e7851ebf9ebe0dd12f95679bef4/src/python/TaskWorker/Actions/PreJob.py#L489-L506
 
-Important details:
+## Important details:
    * all the work happens in PreJob context
    * at task start time, when DAGMAN starts, **all** PreJobs are executed quickly. The code in PreJob.py simply returns from all but the first of them with `status=4` which asks DAGMAN to be deferred. The printout of from PreJob.py is only informational and the deferred time computed inside it is irrelevant
    * deferred PreJobs are executed again by DAGMAN after the delay indicated in the DAG configuration (`SPOOL_DIR/RunJobs.dag`)
