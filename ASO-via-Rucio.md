@@ -37,3 +37,4 @@
    1. extend ASO waiting time in PostJob from 24h to 7 days. Give time for user/ops to do domething about stuck rules (even if naive as free quota at destination) and somehow prevent new resubmissions (:question: :grey_question: :question: :thinking: )
    2. make it possible to stick with current flow: replica in `/store/temp/user` is declared bad and removed from rule as a way to signal "stop trying" and jobs is resubmitted which will insert a new replica and things start again.
       * :question: who will "time out" ? RT.py or PostJob ? :thinking: If something goes wrong in RT.py and only PostJob can save the day ? :thinking: 
+      * implementing this requires some changes to Rucio authz part, which hopefully are now agreed on and in the pipeline
