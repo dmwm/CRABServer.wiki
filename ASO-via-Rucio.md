@@ -21,4 +21,4 @@
 * RT.py creates Rucio rules as needed to move files from /store/temp/user on running site to /store/user on destination storage
    * a single rule is better for the time the user wants to look things up
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
-   * How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
+   * :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
