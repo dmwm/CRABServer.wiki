@@ -25,9 +25,15 @@
 * RT.py keeps monitoring rules to check for transfer completion (like now for FTS).
 * RT.py removes (declares bad) replica in `/store/temp` and gfal-removes the physical file once transfer is done
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
-   * :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
-     * solution 1: Publisher lists all datasets for the ACQUIRED files, then uses RucioClient to check for datasets with "complete=True" (not clear if a replica at TEMP RSE is enough to make it complete, in case it will need to do more, but info is there in Rucio)
+* Publisher will keep current way of starting from all files with publication status = `NEW` and set them to `ACQUIRED`. Then list datasets for all AQUIRED files, find out the complete ones and publish them.
+   * Question :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
+     * solution 1: Publisher uses RucioClient to check for datasets with "complete=True" (not clear if a replica at TEMP RSE is enough to make it complete, in case it will need to do more, but info is there in Rucio)
      * solution 2: RT.py does all the talking with Rucio and somehow flags datasets for Publisher (a new table in CRAB DB ?)
+     Solution 1 is less work, Solution 2 is one less dependency for Publisher. Are there other places where Publisher may need to talk to Rucio ?  :thinking:
+   * Problem: datasets are defined before files are transferred, if one file gets stuck, the whole dataset can't be published
+     * solution 1: bite the bullet. If half task output is left out because of a handful of missing files from running at some ill-fated site.., that's life. Resubmission will hopefully fix.
+     * solution 2: detach LFN (did) from dataset. So the dataset will be completed (:crossed_fingers: TBC). When job is eventually resubmitted the output will be handled by RT as a new file (TBC) and inserted in a new dataset. Similar to current flow.
+        * **Note** detached LFN still is a registered file with its checksum etc. so inserting the new file from the resubmitted job will still require the steps indicated below.
 
 #### Circular flow (resubmissions)
 
@@ -36,7 +42,9 @@
  * in practice nobody wants to wait forever. Also transfer source may disappear (file lost, site down).
  * can not simply resubmit job and create another file with same name, Rucio enforces that replicas of same file are registered with same checksum
  * two-step solution
-   1. **now** extend ASO waiting time in PostJob from 24h to 7 days. Give time for user/ops to do domething about stuck rules (even if naive as free quota at destination) and somehow prevent new resubmissions (:question: :grey_question: :question: :thinking: )
+   1. **now** extend ASO waiting time in PostJob from 24h to 7 days. Give time for user/ops to do domething about stuck rules (even if naive as free quota at destination) and somehow prevent new resubmissions (:question: :thinking: ). May need to extend time for which we run task process after condor is all done.
    2. **next** make it possible to stick with current flow: replica in `/store/temp/user` is declared bad and removed from rule as a way to signal "stop trying" and jobs is resubmitted which will insert a new replica and things start again.
       * :question: who will "time out" ? RT.py or PostJob ? :thinking: If something goes wrong in RT.py and only PostJob can save the day ? :thinking: 
       * implementing this requires some changes to Rucio authz part, which hopefully are now agreed on and in the pipeline
+
+ * 
