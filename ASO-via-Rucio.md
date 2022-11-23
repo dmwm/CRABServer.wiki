@@ -26,15 +26,17 @@
 * RT.py removes (declares bad) replica in `/store/temp` and gfal-removes the physical file once transfer is done
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
    * :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
+     * solution 1: Publisher lists all datasets for the ACQUIRED files, then uses RucioClient to check for datasets with "complete=True" (not clear if a replica at TEMP RSE is enough to make it complete, in case it will need to do more, but info is there in Rucio)
+     * solution 2: RT.py does all the talking with Rucio and somehow flags datasets for Publisher (a new table in CRAB DB ?)
 
 #### Circular flow (resubmissions)
 
  * job retries/resubmissions for failed jobs are no problem, since this all happens before ASO is called in
  * in a way.. Rucio will try forever to satisfy rules, ASO "will never give up and may never end"
  * in practice nobody wants to wait forever. Also transfer source may disappear (file lost, site down).
- * can not simple resubmit job and create another file with same name, Rucio enforces that replicas of same file are registered with same checksum
+ * can not simply resubmit job and create another file with same name, Rucio enforces that replicas of same file are registered with same checksum
  * two-step solution
-   1. extend ASO waiting time in PostJob from 24h to 7 days. Give time for user/ops to do domething about stuck rules (even if naive as free quota at destination) and somehow prevent new resubmissions (:question: :grey_question: :question: :thinking: )
-   2. make it possible to stick with current flow: replica in `/store/temp/user` is declared bad and removed from rule as a way to signal "stop trying" and jobs is resubmitted which will insert a new replica and things start again.
+   1. **now** extend ASO waiting time in PostJob from 24h to 7 days. Give time for user/ops to do domething about stuck rules (even if naive as free quota at destination) and somehow prevent new resubmissions (:question: :grey_question: :question: :thinking: )
+   2. **next** make it possible to stick with current flow: replica in `/store/temp/user` is declared bad and removed from rule as a way to signal "stop trying" and jobs is resubmitted which will insert a new replica and things start again.
       * :question: who will "time out" ? RT.py or PostJob ? :thinking: If something goes wrong in RT.py and only PostJob can save the day ? :thinking: 
       * implementing this requires some changes to Rucio authz part, which hopefully are now agreed on and in the pipeline
