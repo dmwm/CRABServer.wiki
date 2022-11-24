@@ -27,13 +27,20 @@
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
 * Publisher will keep current way of starting from all files with publication status = `NEW` and set them to `ACQUIRED`. Then list datasets for all AQUIRED files, find out the complete ones and publish them.
    * Question :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
-     * solution 1: Publisher uses RucioClient to check for datasets with "complete=True" (not clear if a replica at TEMP RSE is enough to make it complete, in case it will need to do more, but info is there in Rucio)
-     * solution 2: RT.py does all the talking with Rucio and somehow flags datasets for Publisher (a new table in CRAB DB ?)
+     * solution 1: Publisher uses RucioClient to check for datasets which have been fully replicated at the storage destination RSE
+     * solution 2: RT.py does all the talking with Rucio and somehow flags datasets for Publisher. RT.py decides when a dataset is done, not Rucio. A file replica may appear at destination "while" RT decides that it waited long enough and detaches that did from the dataset !
+       * How does RT.py communicate this to Publisher ? 
+         * a new table in CRAB DB ? clean, but more work, maybe overkill ?
+         * RT.py adds a flag to "some" files in the dataset . Publisher assumes dataset to be ready for publication as long as it finds the flag set in at least one file in the dataset.
+       * if RT.py dies between detecting dataset done and marking files in transfersdb, need to recover when it restarts
+
      Solution 1 is less work, Solution 2 is one less dependency for Publisher. Are there other places where Publisher may need to talk to Rucio ?  :thinking:
-   * Problem: datasets are defined before files are transferred, if one file gets stuck, the whole dataset can't be published
-     * solution 1: bite the bullet. If half task output is left out because of a handful of missing files from running at some ill-fated site.., that's life. Resubmission will hopefully fix.
-     * solution 2: detach LFN (did) from dataset. So the dataset will be completed (:crossed_fingers: TBC). When job is eventually resubmitted the output will be handled by RT as a new file (TBC) and inserted in a new dataset. Similar to current flow.
-        * **Note** detached LFN still is a registered file with its checksum etc. so inserting the new file from the resubmitted job will still require the steps indicated below.
+
+Problem: datasets are defined before files are transferred, if one file gets stuck, the whole dataset can't be published
+
+* solution 1: bite the bullet. If half task output is left out because of a handful of missing files from running at some ill-fated site.., that's life. Resubmission will hopefully fix.
+* solution 2: detach LFN (did) from dataset. So the dataset will be completed (:crossed_fingers: TBC). When job is eventually resubmitted the output will be handled by RT as a new file (TBC) and inserted in a new dataset. Similar to current flow with FTS ASO where output of failed jobs is published when a resubmission eventually succeeds, even if it means to create one block with just one file.
+  * **Note** detached LFN still is a registered file with its checksum etc. so inserting the new file from the resubmitted job will still require the steps indicated below.
 
 #### Circular flow (resubmissions)
 
