@@ -39,10 +39,6 @@
 
      PLAN: go for 2.b) and see how it fares
 
-     ACTIONS:
- * create 2 new columns in transfersdb table
- * modify REST to accept them as optional args in PUT and POST and deploy
- * modify RT.py to fill them
 
 Problem: datasets are defined before files are transferred, if one file gets stuck, the whole dataset can't be published
 
