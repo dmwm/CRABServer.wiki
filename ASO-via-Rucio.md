@@ -25,7 +25,7 @@
 * RT.py keeps monitoring rules to check for transfer completion (like now for FTS).
 * RT.py removes (declares bad) replica in `/store/temp` and gfal-removes the physical file once transfer is done
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
-  * for this create 2 new colums: `publication_block` (dataset name) `block_complete` ('YES'/'NO')
+  * for this create 2 new colums: `publication_block` (dataset name) `block_complete` (NULL/'YES'/'NO') (likely `NO` is never needed)
 * Publisher will keep current way of starting from all files with publication status = `NEW` and set them to `ACQUIRED`. Then list datasets for all AQUIRED files, find out the complete ones and publish them.
    * Question :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
      * solution 1: Publisher uses RucioClient to check for datasets which have been fully replicated at the storage destination RSE
