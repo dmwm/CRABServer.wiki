@@ -25,6 +25,7 @@
 * RT.py keeps monitoring rules to check for transfer completion (like now for FTS).
 * RT.py removes (declares bad) replica in `/store/temp` and gfal-removes the physical file once transfer is done
 * RT.py stores dataset info in transfersdb for each file, so Publisher will know which DBS blocks to create
+  * for this create 2 new colums: `publication_block` (dataset name) `block_complete` ('YES'/'NO')
 * Publisher will keep current way of starting from all files with publication status = `NEW` and set them to `ACQUIRED`. Then list datasets for all AQUIRED files, find out the complete ones and publish them.
    * Question :question: How does Publisher know when a dataset/block is complete ? Blocks must be published in one go, it is not possible to add.
      * solution 1: Publisher uses RucioClient to check for datasets which have been fully replicated at the storage destination RSE
@@ -35,7 +36,13 @@
        * if RT.py dies between detecting dataset done and marking files in transfersdb, need to recover when it restarts
 
      Solution 1 is less work, Solution 2 is one less dependency for Publisher and also looks more robust: RT.py is in control of closing a dataset.
+
      PLAN: go for 2.b) and see how it fares
+
+     ACTIONS:
+ * create 2 new columns in transfersdb table
+ * modify REST to accept them as optional args in PUT and POST and deploy
+ * modify RT.py to fill them
 
 Problem: datasets are defined before files are transferred, if one file gets stuck, the whole dataset can't be published
 
