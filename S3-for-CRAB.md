@@ -22,7 +22,7 @@ inside our storage.the container and manage objects (files) in there. Key holder
 
 Objects can be stored as /dir1/dir2/../filename and those dirs can be used to list and count things, so we can keep track of use.
 
-**More details and how-to's tailored for our case in [this document](https://docs.google.com/document/d/1U8IJzS8WskUAaGU1A0n-QcH6FpZXM2iqz-16vN80yso/edit?usp=sharing)  from Prajesh**
+**More details and how-to's tailored for our case in [this document](https://docs.google.com/document/d/15fKJ-AgMVlN3Y5mlnb8gar7iLm5V9sNlaGNzfWSUqSY/edit?usp=sharing)  from Prajesh**
 
 We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
 
