@@ -24,11 +24,9 @@ Objects can be stored as /dir1/dir2/../filename and those dirs can be used to li
 
 **More details and how-to's tailored for our case in [this document](https://docs.google.com/document/d/15fKJ-AgMVlN3Y5mlnb8gar7iLm5V9sNlaGNzfWSUqSY/edit?usp=sharing)  from Prajesh**
 
-We decided to use S3 via the `boto3` python client, available both on py2 and py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
+We decided to use S3 via the `boto3` python client, and use py3 on SL7. There are already rpms' for this in cmsdist/comp and it also comes as a dependency of Rucio client.
 
-####   Note about python2 on SL7
-
-There is a problem on py2 on sl7 with certificate validation, so we will stay with `verify=False` when creating boto client until we move to python3. Example:
+####   Example:
 ```
 $ # prepare a file with the secrets:
 $ cat credentials
@@ -41,7 +39,7 @@ Then in python
 ```
 import boto3
 endpoint='https://s3.cern.ch'
-conn = boto3.client('s3', endpoint_url=endpoint, verify=False)
+conn = boto3.client('s3', endpoint_url=endpoint)
 ```
 
 ## Permissions/Protections
