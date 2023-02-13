@@ -8,7 +8,14 @@ The following is a proposal:
  * We map that dataset to one container, that's moot
  * We create one container for each task, to help keep track of output form specific tasks. Each such container will have multiple datasets to be mapped to DBS blocks (sticking with usual 100-files/block)
  * Those (Rucio) datasets will be added to both the top container and the task container
- * 
+ * There will be one rule per task container, i.e. one rule per task. This allows easy monitoring.
+ * then we can use RUcio to keep bookkeeping of successive iterations of the script:
+   * all actions like register replicas need to be idempotent
+   * `task_process/transfers/last_transfer.txt` is updated at the end of the script
+   * at each iteration the status of the task container can be retrieved from Rucio, and current dataset defined for inserting new files
+   * ASO progress is monitored by checking the task rule. When replica is OK, transfersdb for that file is updated with transfer status and dbs-block name (the block name i.e. the rucio dataset name can be retrieved from the file name)
+     * *TODO* figure out how to avoid marking same files over and over again in trasnfersdb at each script iteration. Use an ad-hoc container for "files already dealt with" and retrieve its content at each script iteration ? Most likely way more efficient than querying filetransfersdb.
+     * *TODO* one query per file to find the dataset it belongs to is highly inefficient.
 
 ### Changes to code are minimized and kept to "specific places"
 
