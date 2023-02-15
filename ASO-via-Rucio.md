@@ -14,12 +14,12 @@ The following is a proposal:
    * `task_process/transfers/last_transfer.txt` is updated at the end of the script
    * at each iteration the status of the task container can be retrieved from Rucio, and current dataset defined for inserting new files
    * ASO progress is monitored by checking the task rule. When replica is OK, transfersdb for that file is updated with transfer status and dbs-block name (the block name i.e. the rucio dataset name can be retrieved from the file name)
-     * Internal bookeeping:
-            * write one file per dataset with list of LFNs and keep track of datasets being replicated or all done. WHen a dataset is all done ⇒ put info in transfersdb 
-            * a json file {totFiles:30, inProgress:10, Replicated:20, Failed:0, lfns:[{lfh:LFN, status: OK|Fail|Repl}...]}
-            * script reads the dataset.json file, updates status of replicas, saves file back. When all replicas are done could e.g. move to different directory
-            * transfersdb for each LFN must be updated as soon as replica is at destination
-            * update tm_publish flag in transfersdb to 1 only when block is complete, so publisher does not lock * acquire files which it can’t publish.
+  * Internal bookkeeping:
+     * write one file per dataset with list of LFNs and keep track of datasets being replicated or all done. WHen a dataset is all done ⇒ put info in transfersdb 
+     * a json file {totFiles:30, inProgress:10, Replicated:20, Failed:0, lfns:[{lfh:LFN, status: OK|Fail|Repl}...]}
+     * script reads the dataset.json file, updates status of replicas, saves file back. When all replicas are done could e.g. move to different directory
+     * transfersdb for each LFN must be updated as soon as replica is at destination
+     * update tm_publish flag in transfersdb to 1 only when block is complete, so publisher does not lock/acquire files which it can’t publish.
 
 
 ### Changes to code are minimized and kept to "specific places"
