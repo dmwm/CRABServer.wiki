@@ -14,6 +14,7 @@ The following is a proposal:
    * `task_process/transfers/last_transfer.txt` is updated at the end of the script
    * at each iteration the status of the task container can be retrieved from Rucio, and current dataset defined for inserting new files
    * ASO progress is monitored by checking the task rule. When replica is OK, transfersdb for that file is updated with transfer status and dbs-block name (the block name i.e. the rucio dataset name can be retrieved from the file name)
+   * when a dataset is fully replicated the tm_block_complete flag is set to True in transfersdb for at least one of the files in that dataset
   * Internal bookkeeping:
      * write one file per dataset with list of LFNs and keep track of datasets being replicated or all done. WHen a dataset is all done ⇒ put info in transfersdb 
      * a json file {totFiles:30, inProgress:10, Replicated:20, Failed:0, lfns:[{lfh:LFN, status: OK|Fail|Repl}...]}
