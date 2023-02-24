@@ -4,7 +4,7 @@
 
 ### High level concepts
 The following is a proposal:
- * CRAB output is eventually registered in a DBS dataset = Rucio container which can contain data from multiple tasks
+ * CRAB output is eventually registered in a DBS dataset = Rucio container which can contain data from multiple CRAB tasks
  * We map that dataset to one container, that's moot
  * We create one container for each task, to help keep track of output form specific tasks. Each such container will have multiple datasets to be mapped to DBS blocks (sticking with usual 100-files/block)
  * Those (Rucio) datasets will be added to both the top container and the task container
