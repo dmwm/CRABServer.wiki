@@ -6,7 +6,7 @@
 The following is a proposal:
  * CRAB output is eventually registered in a DBS dataset = Rucio container which can contain data from multiple CRAB tasks
  * We map that dataset to one container, that's moot
- * We create one container for each task, to help keep track of output form specific tasks. Each such container will have multiple datasets to be mapped to DBS blocks (sticking with usual 100-files/block)
+ * We can also create one container for each task, to help keep track of output form specific tasks (will be decided as we finalize code and see how useful this).  Each such container will have multiple datasets to be mapped to DBS blocks (sticking with usual 100-files/block)
  * Those (Rucio) datasets will be added to both the top container and the task container
  * There will be one rule per task container, i.e. one rule per task. This allows easy monitoring.
  * then we can use RUcio to keep bookkeeping of successive iterations of the script:
