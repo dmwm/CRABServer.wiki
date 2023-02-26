@@ -1,11 +1,13 @@
 ## Intro
 CRAB and WMCore both need a run time environment for running user payload in grid node.
 Purpose of this short doc is to write down main design points, reflecting how things are implemented in WMCore in 2022, so that we can derive how to do the same in CRAB and how to share code.
+
 References:
 * https://github.com/dmwm/WMCore/wiki/Notes-about-environment-variables-passed-to-the-Scram-environment-or-modified-when-running-the-CMSSW-executable
-* https://github.com/dmwm/WMCore/issues/10970#issuecomment-1039742503
+* https://github.com/dmwm/WMCore/wiki/List-of-PSet-tweaks-applied-by-WMAgent-during-job-runtime
 * https://github.com/dmwm/CRABServer/issues/7084
 * https://github.com/dmwm/WMCore/issues/10257
+* https://github.com/dmwm/WMCore/issues/11104
 
 ## Design
 * Jobs start in a singularity image prepared by the gWMS pilot
