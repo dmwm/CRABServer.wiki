@@ -47,3 +47,15 @@ References:
 
 [3b] At this point is clear that it is wrong and I think that we need to replace with something like [3a] but would prefer to have the `unsetenv` also to minimize/eliminate any place in CRAB where we replicate "what WMA does" instead of "using WMA code". I would also much rather have a way to customize the env in `Scram()` then fork a process where I do `unset + cmsrel + cmsenv`.. but need to hear from WMCore developers before proposing changes to Scram, see https://github.com/dmwm/WMCore/blob/eba0a315ed973616357e231976f7092adcb6b2e6/src/python/WMCore/WMRuntime/Tools/Scram.py#L328
  *  hmmm.. maybe CRAB can use this https://github.com/dmwm/WMCore/blob/eba0a315ed973616357e231976f7092adcb6b2e6/src/python/WMCore/WMRuntime/Tools/Scram.py#L199 ?
+
+## Current Status
+
+Latest changes: https://github.com/dmwm/CRABServer/releases/tag/v3.230220
+
+Current CRAB status:
+
+- [x] (1) CRAB and WMCore can share the script https://github.com/dmwm/CRABServer/blob/master/scripts/submit_env.sh
+- [x] (3) We achieved this, by
+  - the container starts with a startup environment set by SI
+  - We source the COMP environment to run CRAB jobwrapper
+  - We execute `cmsRun` with `Scram(cleanEnv=False)`, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L647). We have not encountered problems with this approach
