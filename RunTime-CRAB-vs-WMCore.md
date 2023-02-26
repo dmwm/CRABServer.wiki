@@ -59,6 +59,6 @@ Current CRAB status:
 - [x] (1) CRAB and WMCore can share the script https://github.com/dmwm/CRABServer/blob/master/scripts/submit_env.sh
 - [x] We currently run our jobs in "startup env + comp + scram(cleanenv=false)"
   - The container starts with a startup environment set by SI
-  - We source the COMP environment to run CRAB jobwrapper
+  - We source the COMP environment to run CRAB jobwrapper, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.sh#L33)
   - We execute `cmsRun` with `Scram(cleanEnv=False)`, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L647). We have not encountered problems with this approach
 - [ ] (3) Dario is not sure if this actually required
