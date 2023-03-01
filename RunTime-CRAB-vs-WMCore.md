@@ -60,8 +60,12 @@ Current CRAB status:
   - [x] the script is ready to be shared
   - [ ] wmcore is aware that the script is ready
   - [ ] wmcore integrated this script into their code.
-- [x] We currently run `cmsRun` in "startup env + comp + scram(cleanenv=false)", then the stageout in "startup env + COMP"
+- [x] We currently run 
   - The container starts with a startup environment set by SI
-  - We source the COMP environment to run CRAB jobwrapper, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.sh#L33)
-  - We execute `cmsRun` with `Scram(cleanEnv=False)`, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L647). We have not encountered problems with this approach
+  - `tweakThePset.sh` in "scram(cleanenv=true)"
+      - We run tweak the pset in the scram environment [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L624)
+  - then, `cmsRun` in "startup env + comp + scram(cleanenv=false)"
+      - We source the COMP environment to run CRAB jobwrapper, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.sh#L33)
+      - We execute `cmsRun` with `Scram(cleanEnv=False)`, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L647). We have not encountered problems with this approach
+  - then, the stageout in "startup env + COMP"
 - [ ] (3) Dario is not sure if this actually required
