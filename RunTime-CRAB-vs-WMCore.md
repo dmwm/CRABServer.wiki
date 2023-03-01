@@ -68,4 +68,5 @@ Current CRAB status:
       - We source the COMP environment to run CRAB jobwrapper, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.sh#L33)
       - We execute `cmsRun` with `Scram(cleanEnv=False)`, [here](https://github.com/dmwm/CRABServer/blob/33c686eaa3fce3e8f3e8bc197a68d2ff370f9530/scripts/CMSRunAnalysis.py#L647). We have not encountered problems with this approach
   - then, the stageout in "startup env + COMP"
+      - [ ] (details here will follow, we are about to move the call to cmscp.py)
 - [ ] (3) Dario is not sure if this actually required
