@@ -6,6 +6,17 @@ After new PR is created, Jenkins generates a report that has 4 sections common t
 
 DMWM-[CRABClient|CRABServer]-PR-test is responsible for testing Pull requests and then triggering all other subprojects tests and then finally aggregating all those results and reporting back to the PR using a docker container and running [this](https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py) script.
 
+## Jenkins - github integration
+
+All the jenkins jobs in https://cmssdt.cern.ch/dmwm-jenkins currently use Jenkins's [github pull request builder](https://plugins.jenkins.io/ghprb/). This is a jenkins plugin that interfaces github pull requests with a jenkins job.
+
+We can trigger a jenkins job simply dropping a comment in the PR, but the set of accepted commands is more limited that what is available to CMSSW. In particular, we can
+
+- "test this please" for a one time test run. We often use this to trigger again `DMWM-[CRABClient|CRABServer]-PR-test`
+
+References:
+
+- https://github.com/dmwm/CRABServer/issues/7156 This is the issue that triggered the creation of this section of the docs. It contains some   more details about the integrations of github with jenkins.
 
 ## Pylint tests
 #### Pylint configuration
