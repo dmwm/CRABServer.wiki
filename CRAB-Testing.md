@@ -10,7 +10,7 @@ DMWM-[CRABClient|CRABServer]-PR-test is responsible for testing Pull requests an
 
 All the jenkins jobs in https://cmssdt.cern.ch/dmwm-jenkins currently use Jenkins's [github pull request builder](https://plugins.jenkins.io/ghprb/). This is a jenkins plugin that interfaces github pull requests with a jenkins job.
 
-We can trigger a jenkins job simply dropping a comment in the PR, but the set of accepted commands is more limited that what is available to CMSSW. In particular, we can
+We can trigger a jenkins job simply dropping a comment in the PR, but the set of accepted commands is more limited that what is available to CMSSW. In particular, we can write
 
 - "test this please" for a one time test run. We often use this to trigger again `DMWM-[CRABClient|CRABServer]-PR-test`
 
