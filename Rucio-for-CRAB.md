@@ -32,7 +32,7 @@ This should be written at the end or in a separate doc, not take space at the to
 
 ## Baseline implementation
 No resubmissions !
-Implement ASO via Rucio as detailed in https://github.com/dmwm/CRABServer/wiki/ASO-via-Rucio
+Implement ASO via Rucio as detailed in [ASO via Rucio](https://github.com/dmwm/CRABServer/wiki/ASO-via-Rucio) page
 disallowing resubmission of jobs which fail or are killed in the ASO part.
 When a job is killed while in ASO, declare as bad the output file replica in Temp_RSE and remove DID from dataset,
 If some data are missing in the output of a task, users will create a recovery task.
