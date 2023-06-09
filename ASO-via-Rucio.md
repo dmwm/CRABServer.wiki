@@ -2,6 +2,8 @@
 
 ## Recap here architecture/design of how we do things when using Rucio as Asynchronous StageOut tool.
 
+## Rationals and "white paper" writeup in [Rucio for CRAB](https://github.com/dmwm/CRABServer/wiki/Rucio-for-CRAB) page
+
 ### High level concepts
 The following is a proposal:
  * CRAB output is eventually registered in a DBS dataset = Rucio container which can contain data from multiple CRAB tasks
