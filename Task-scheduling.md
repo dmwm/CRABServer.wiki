@@ -22,7 +22,7 @@ Stefano favours Option 2
 ## Implementation
 ### skeleton (likely suited for Summer Student)
 1. modify list of task statuses in code and documentation
-2. have an initial transparent `selectWork` which finds all tasks in WAITING and moves to NEW
+2. have an initial transparent `selectWork` which finds all tasks in WAITING and moves to NEW. Reuse code (20 lines !) from `lockWork` but make it call an (initially trivial) external scheduling method.
 3. modify handling of submission in REST to put tasks in WAITING
 4. modify crab status to properly inform user when task is in WAITING
 5. add a waiting reason in the message field in the task table
