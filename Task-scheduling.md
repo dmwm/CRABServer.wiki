@@ -20,12 +20,15 @@
 Stefano favours Option 2
 
 ## Implementation
-### skeleton
+### skeleton (likely suited for Summer Student)
 1. modify list of task statuses in code and documentation
 2. have an initial transparent `selectWork` which finds all tasks in WAITING and moves to NEW
-3. modify hanlding of submission in REST to put tasks in WAITING
+3. modify handling of submission in REST to put tasks in WAITING
 4. modify crab status to properly inform user when task is in WAITING
 5. add a waiting reason in the message field in the task table
+
 ### muscle
-1. improve `selectWork` by adding a simple algorithm which e.g. picks tasks in round robin among all users
-2. further improve adding knowledge of how many resources a user is using now
+1. improve `selectWork` by adding a simple algorithm which e.g. picks tasks in round robin among all users (possibly achievable for Summer Student)
+2. further improve adding knowledge of how many resources a user is using now and some fair share algorithm
+3. add pruning of tasks queue: users able to kill, us/TW able to "give it a cut"
+4. report queue status back to user and possibly refuse further submissions
