@@ -1,0 +1,31 @@
+## Goals:
+ * prevent one (a few) user from monopolizing resources
+ * give new users a change to get some work through even if slowly when resources are saturated
+
+## Design
+ 1. introduce a new task status between NEW and HOLDING: WAITING
+ 2. crab submit puts tasks in WAITING
+ 3. Option 1
+
+       a new TW-like component handles tasks in WAITING moving them in NEW "a bit at a time"<br>
+       pros: no changes to current TW<br>
+       cons: a new service to start/manage<br>
+
+ 4. Option 2
+
+       in TW MasterWorker introduce a `selectWork` step before `lockWork` which moves tasks from WAITING to NEW<br>
+       pros: only run TW, like now, all code stays together<br>
+       cons: TW becomes more complex, bugs in new code may make everything crash<br>
+
+Stefano favours Option 2
+
+## Implementation
+### skeleton
+1. modify list of task statuses in code and documentation
+2. have an initial transparent `selectWork` which finds all tasks in WAITING and moves to NEW
+3. modify hanlding of submission in REST to put tasks in WAITING
+4. modify crab status to properly inform user when task is in WAITING
+5. add a waiting reason in the message field in the task table
+### muscle
+1. improve `selectWork` by adding a simple algorithm which e.g. picks tasks in round robin among all users
+2. further improve adding knowledge of how many resources a user is using now
