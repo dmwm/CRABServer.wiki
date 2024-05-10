@@ -30,5 +30,6 @@ Stefano favours Option 2
 ### muscle
 1. improve `selectWork` by adding a simple algorithm which e.g. picks tasks in round robin among all users (possibly achievable for Summer Student)
 2. further improve adding knowledge of how many resources a user is using now and some fair share algorithm
+   **for this we need to differentiate tasks in progress vs. completed (i.e. Dagman running or not) in the Task table**
 3. add pruning of tasks queue: users able to kill, us/TW able to "give it a cut"
 4. report queue status back to user and possibly refuse further submissions
