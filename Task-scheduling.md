@@ -23,7 +23,7 @@ Stefano favours Option 2
 ### skeleton (likely suited for Summer Student)
 1. modify list of task statuses in code and documentation
 2. have an initial transparent `selectWork` which finds all tasks in WAITING and moves to NEW. Reuse code (20 lines !) from `lockWork` but make it call an (initially trivial) external scheduling method.
-3. modify handling of submission in REST to put tasks in WAITING
+3. modify handling of submission in REST to put tasks in WAITING. Change https://github.com/dmwm/CRABServer/blob/f88a9b98f80f9a38e3180ed0a5b2b193a75ee5c0/src/python/CRABInterface/DataWorkflow.py#L178
 4. modify crab status to properly inform user when task is in WAITING
 5. add a waiting reason in the message field in the task table
 
