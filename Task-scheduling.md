@@ -3,7 +3,7 @@
  * give new users a change to get some work through even if slowly when resources are saturated
 
 ## Design
- 1. introduce a new task status between NEW and HOLDING: WAITING
+ 1. introduce a new task status before NEW: WAITING
  2. crab submit puts tasks in WAITING
  3. Option 1
 
