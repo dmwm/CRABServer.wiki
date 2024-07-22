@@ -16,6 +16,8 @@ The idea is to allow users to access data on tape. Once the user submit a task w
    * all other tiers: `maxAnyTierRecallSizeTB`
 * When dataset is too large, users have the option to give a list of blocks to recall
     * Limit on recall size when providing a list of blocks: `maxTierToBlockRecallSizeTB`
+* When user request is above limits, they are told to:
+"contact Data Transfer team via https://its.cern.ch/jira/browse/CMSTRANSF"
 
 ## Parameters
 
