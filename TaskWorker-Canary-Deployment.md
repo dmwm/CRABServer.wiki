@@ -14,3 +14,7 @@ Main idea is from Wa, details below tenatively identified by Dario and Stefano.
 * Primary TW only works on NEW tasks which are already tagged with its name
   * modify _lockWork to select tasks based also on TW name when changing status from NEW to HOLDING
 * Secondary TaskWorker simply does not run the _selectWork step and runs only on tasks which the Primary tagged with its name
+
+## Questions
+* do we need to protect against two TW's deployed as primary at same time ? how ?
+* how do we monitor secondary TW ? New dashboard ?
