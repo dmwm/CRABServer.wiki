@@ -20,3 +20,5 @@ Main idea is from Wa, details below tenatively identified by Dario and Stefano.
    * no. we dont't
 * how do we monitor secondary TW ? New dashboard ?
    * add TW name to the stats reported by GenerateMONIT and make new panels.
+   * "TaskWorker internal" dashboard: data from https://monit-timberprivate.cern.ch, index `monit_private_crab_logs_crabtaskworker-*`, use `metadata.hostname` or `data.filebeat_name`
+   * "GenerateMONIT": not easy, need change the code (`getCountTaskByStatus` function) to get the tw name as well, likely a new query is requires
