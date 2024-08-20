@@ -17,4 +17,6 @@ Main idea is from Wa, details below tenatively identified by Dario and Stefano.
 
 ## Questions
 * do we need to protect against two TW's deployed as primary at same time ? how ?
+   * no. we dont't
 * how do we monitor secondary TW ? New dashboard ?
+   * add TW name to the stats reported by GenerateMONIT and make new panels.
