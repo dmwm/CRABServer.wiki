@@ -68,7 +68,7 @@ for HammerCloud CRAB can release jobs in a task slowly so that they are hopefull
 
 ## In a nutshell
 * standard operations: users submits a 100-job tasks, 100jobs are queued in HTCondor "asap" via a quick succession of `condor_submit` (this is done by DAGMAN)
-* slow release: user specifies in `crabConfig.py` this line `config.Debug.extraJDL=['+CRAB_JobReleaseTimeout=Nsec']` where Nsec is an integer indicating a number of seconds
+* slow release: user specifies in `crabConfig.py` this line `config.Debug.extraJDL=['My.CRAB_JobReleaseTimeout=Nsec']` where Nsec is an integer indicating a number of seconds
   * Then (still via DAGMAN, inserting a delay in each DAG node):
     * task starts in schedd at time T0
     * job #1 is submitted to HTCondor at T0 + Nsec
