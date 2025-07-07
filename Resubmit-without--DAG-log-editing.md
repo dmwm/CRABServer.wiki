@@ -1,5 +1,5 @@
 ## Goal
-* removed ( from AdjustSites.py ) ancient, obscure code which
+* remove ( from AdjustSites.py ) ancient, obscure code which
    1. edits Dagman's status file `node_status` (and force us to lock condor logs)
    2. tampers with PostJobs retry count
 * preserve following features
