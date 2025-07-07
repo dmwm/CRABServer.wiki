@@ -8,7 +8,7 @@
   3. user can trigger resubmission of failed jobs,  which will again be retried automatically up to N times, possibly editing some classAd (site lists, memory, wall time)
 
 ## Plan
-* leverage HTC's [DAGMAN_PUT_FAILED_JOBS_ON_HOLD](https://htcondor.readthedocs.io/en/latest/admin-manual/configuration-macros.html#DAGMAN_PUT_FAILED_JOBS_ON_HOLD) idea, but do not rely on its implementation which has some current defects (see [#6270](https://github.com/dmwm/CRABServer/issues/6270)) and anyhow does not allow to support 2. in any simple way
+* leverage HTC's [DAGMAN_PUT_FAILED_JOBS_ON_HOLD](https://htcondor.readthedocs.io/en/latest/admin-manual/configuration-macros.html#DAGMAN_PUT_FAILED_JOBS_ON_HOLD) idea, but do not rely on its implementation which has some current defects (see [#6270](https://github.com/dmwm/CRABServer/issues/6270)) and anyhow does not allow to support feature ii. above in any simple way
 * user PreJob.py to submit job on Hold instead. This 
     1. works (and does pretty much the same as "Dagman submits job in hold")
     2. gives us full control
