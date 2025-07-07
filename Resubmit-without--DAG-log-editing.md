@@ -3,8 +3,8 @@
    1. edits Dagman's status file `node_status` (and force us to lock condor logs)
    2. edits DAG file changing retry numbers
 * preserve following features
-  1. CRAB does N retries automatically
-  2. After automatic retries are over user see jobs as `failed`
+  1. CRAB does `MaxRetry` retries automatically
+  2. After automatic retries are over, user see jobs as `failed`
   3. user can trigger resubmission of failed jobs,  which will again be retried automatically up to N times, possibly editing some classAd (site lists, memory, wall time)
 
 ## Plan
