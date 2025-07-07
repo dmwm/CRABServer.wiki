@@ -13,10 +13,12 @@
     1. works (and does pretty much the same as "Dagman submits job in hold")
     2. gives us full control
 
+In a way,currentlyt PostJob decides if to retry a job or make Dagman fail the node leaving to the user to trigger node resubmission via Dagman kill/edit/restart trick. In the new modes PostJob will always let Dagman retry the node, but if the error is "serious" or the limit of automatic retries has been reached, the new job will stay in Hold.
+
 ## Design
 * Put PostJob in "full control", avoid the resubmission limit in Dagman:
-    * Set retries in Dag file to some "absurd high number" like 50
-    * PostJob will use exit code = 2 as now to terminate a DAG node, but nodes terminated that way will not be "resubmittable".
+    * Set retries in Dag file to some "absurd high number" like 100
+    * PostJob will use exit code = 2 as now to terminate a DAG node, but nodes terminated that way will not be resubmittable.
     * PostJob will use exit code = 1 as now for errors worth retrying and 0 for success
     * PostJob will keep count of retries and when N is reached submit again by returning 1 but "Signal" the PreJob to hold the newJob
 
@@ -27,6 +29,9 @@
 * DagmanResubmitter needs to be modified to simply release held jobs,not hold/release the Dagman. It also needs to edit the held jobs classAds as requested.
     * this means that the job will run with ads which may differ from what's in its submit file. This may be confusing. Can we do something ?
 * PreScript needs to be modified to make sure that new job classAds from previous step are persisted in submit file for resubmissions.
+
+## Open issues
+* how do we enforce a limit on job retries ? Do it in the PostJob by returning 2 and in that case user can only go for crab recovery ?
 
 
 
