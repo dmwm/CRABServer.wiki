@@ -35,6 +35,7 @@ See [CRAB Doc](https://cmscrab.docs.cern.ch/crab-design/how-are-crab-dags-contro
 * PreJob needs to be modified to make sure that new job classAds from previous step are persisted in submit file for resubmissions.
 * PreJob can be simplified because it does not need to edit submit ads anymore, simply reuse those from last job execution possibly adding `hold` if PostJob asks for it
 * all the code which currently deals with retry counting and actions will need review and change
+* remove from current [PeriodicRemove(Reason)](https://github.com/dmwm/CRABServer/blob/a5a3c69c3da267cab874425d8ece252f42e427be/src/python/TaskWorker/Actions/DagmanCreator.py#L486-L512) sending of a `condor_rm` when a job has been in Hold for 7 minutes !! 
 
 ## Open issues
 * how do we enforce a limit on job retries ? Do it in the PostJob by returning 2 and in that case user can only go for crab recovery ?
