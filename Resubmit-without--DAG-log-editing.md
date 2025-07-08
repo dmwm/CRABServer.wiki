@@ -18,6 +18,8 @@ In a way,currentlyt PostJob decides if to retry a job or make Dagman fail the no
 Sort of nicely aligns with HTCondor definition of Hold jobs as "a job which HTC (CRAB in our case) will not run anymore, up to the user to ask for this"
 
 ## Design
+See [CRAB Doc](https://cmscrab.docs.cern.ch/crab-design/how-are-crab-dags-controlled.html) for information about current DAGs handling
+
 * Put PostJob in "full control", avoid the resubmission limit in Dagman:
     * Set retries in Dag file to some "absurd high number" like 100
     * PostJob will use exit code = 2 as now to terminate a DAG node, but nodes terminated that way will not be resubmittable.
