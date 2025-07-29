@@ -35,11 +35,14 @@ See [CRAB Doc](https://cmscrab.docs.cern.ch/crab-design/how-are-crab-dags-contro
 * PreJob needs to be modified to make sure that new job classAds from previous step are persisted in submit file for resubmissions.
 * PreJob can be simplified because it does not need to edit submit ads anymore, simply reuse those from last job execution possibly adding `hold` if PostJob asks for it
 * all the code which currently deals with retry counting and actions will need review and change
-* remove from current [PeriodicRemove(Reason)](https://github.com/dmwm/CRABServer/blob/a5a3c69c3da267cab874425d8ece252f42e427be/src/python/TaskWorker/Actions/DagmanCreator.py#L486-L512) sending of a `condor_rm` when a job has been in Hold for 7 minutes !! 
+* remove from current [PeriodicRemove(Reason)](https://github.com/dmwm/CRABServer/blob/a5a3c69c3da267cab874425d8ece252f42e427be/src/python/TaskWorker/Actions/DagmanCreator.py#L486-L512) sending of a `condor_rm` when a job has been in Hold for 7 minutes !!
+      * Beware, There are edge cases where we currently rely on automatic removal of held jobs like in [DagmanSubmitter/duplicateCheck](https://github.com/dmwm/CRABServer/blob/d09188e2f1ee49971bfc9d150a3134ffe9e533b1/src/python/TaskWorker/Actions/DagmanSubmitter.py#L360-L362)
 
 ## Open issues
-* how do we enforce a limit on job retries ? Do it in the PostJob by returning 2 and in that case user can only go for crab recovery ?
+* how do we enforce a limit on job retries ? Do it in the PostJob by returning 2 and in that case user can only go for crab recovery ? 
 * how will this work for automatic splitting ?
+* what happens to the current behavior when all jobs are completed of failed ? Currently dagman shuts down and writes a rescue file which will be used by a subsequent `crab resubmit` to let user retry failed jobs until task lifetime (a month) is reached. From user POV there is no difference between "dagman is running and some jobs have failed" and "dagman has stopped and some jobs have failed". But do we really want to keep jobs in `Hold` after there are no more nodes to run in the DAG ? For a month ? Do we "forbid" resubmission once all jobs are completed or held and users go for a crab recovery instead ?
+
 
 
 
