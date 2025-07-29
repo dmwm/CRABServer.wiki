@@ -2,10 +2,15 @@ CRAB parses failed jobs stdout to identify possible input file corruption and re
 
  * NOTE: we rely on cmsRun exceptions. cmsRun does not differentiate bad file from error from storage server (local or remote), when reading remote files this is particularly annoying. When there is an error reading a remote file there is no indication of where the file was being read from, only that gloabl redirector was used. cmsRun can not parse root errors and "do different things", best it can do is to throw a generic "error while opening" or "error while reading" and print out the exception text from root.
 
-As of June 2025 this reporting is a multistep process.
-Two kind of files are reported:
+
+## Two kind of files are reported:
  - corrupted: a FatalRoot error was raised, usually truncated files, highly reliable. Sometimes we also get "not a root file", also highly reliable
  - suspicious: correct size with bad checksum will end up here, no way to tell from "random network error" on a single job base.
+
+## As of June 2025 this reporting is a multistep process.
+* Something happens in the HTCondor AP's (aka schedulers) which execute code sent along with each task submission
+   * keep it simple since it takes time to change and it is hard to debug
+* Something happens in a script which runs daily as a crontab in `belforte` user, where more sophisticated decisions are possible
 
 ### 1. PostJob
 whenever a (HTC) job completes, DAGMAN running on AP (aka scheduler) runs a POST script [PostJob.py](https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/PostJob.py).
@@ -27,4 +32,22 @@ def check_corrupted_file(exitCode):
   # prepare a few line "message" with file name, error, pointers to job and post-job logs (for debugging)
   reportBadInputFile(message)
 def report(msg):
-  
+  # write one JSON file on /eos/cms/store/temp/user/BadInputFiles with the message, but:
+    # skip HammerCloud jobs (yeah.. they have plenty of 8021/28, no comment)
+    # keep count per CRAB task and never report more than 30 (sometimes errors are due to code, not files)
+  # tech. detail: JSON file is written with gfal-copy and user proxy.
+  #               Files will be automatically removed after 30-days by an EOS policy to applied to /store/temp/user
+  #               Everybody can read from that EOS directory.
+```
+
+### 3. crontab on lxplus
+* crontab entry
+```console
+belforte@lxplus810/CRAB> acrontab -l|grep -v \#
+30 02 * * * lxplus8.cern.ch /afs/cern.ch/user/b/belforte/utils/list-bad-input-files.sh
+```
+* `list-bad-input-files.sh` does
+   1. fetch [ProcessBadFilesList.py](https://github.com/dmwm/CRABServer/blob/master/scripts/Utils/ProcessBadFilesList.py) from GH master
+   2. run it
+   3. copy list of TruncatesFiles, SuspiciouFiles, NotRootFiles (this is empty since months) to `/eos/project/c/cmsweb/www/CRAB` from where they can be pulled even via HTTP like in [this](https://cms-docs.web.cern.ch/CRAB/TruncatedFiles.list)
+* ProcessBadFilesList.py
