@@ -34,7 +34,7 @@ def check_corrupted_file(exitCode):
   # prepare a few line "message" with file name, error, pointers to job and post-job logs (for debugging)
   reportBadInputFile(message)
 def report(msg):
-  # write one JSON file on /eos/cms/store/temp/user/BadInputFiles/corrupted/new or  /eos/cms/store/temp/user/BadInputFiles/suspicious/new with the message, creating a sub-dire for each task. But:
+  # write one JSON file on /eos/cms/store/temp/user/BadInputFiles/corrupted/new or  /eos/cms/store/temp/user/BadInputFiles/suspicious/new with the message, creating a sub-dir for each task. But:
     # skip HammerCloud jobs (yeah.. they have plenty of 8021/28, no comment)
     # keep count per CRAB task and never report more than 30 (sometimes errors are due to code, not files)
   # tech. detail: JSON file is written with gfal-copy and user proxy.
@@ -43,23 +43,16 @@ def report(msg):
 ```
 
 ### 3. crontab on lxplus
-* crontab entry
-```console
-belforte@lxplus810/CRAB> acrontab -l|grep -v \#
-30 02 * * * lxplus8.cern.ch /afs/cern.ch/user/b/belforte/utils/list-bad-input-files.sh
-```
-* `list-bad-input-files.sh` does
+
    1. fetch [ProcessBadFilesList.py](https://github.com/dmwm/CRABServer/blob/master/scripts/Utils/ProcessBadFilesList.py) from GH master
    2. run it
    3. copy list of TruncatesFiles, SuspiciouFiles, NotRootFiles (this is empty since months) to `/eos/project/c/cmsweb/www/CRAB` from where they can be pulled even via HTTP like in [this](https://cms-docs.web.cern.ch/CRAB/TruncatedFiles.list)
-* ProcessBadFilesList.py
-pseudocode
-```python
-for problemType in ('corrupted', 'suspicious'):
-  newReportsDir = "....." + problemType
-  troubledTasks = os.listdir(newReportsDir)
-  for task in troubledTasks:
-    
-  
+
+### 4. ProcessBadFilesList.py
+
+* go through new task dirs in eos
+* if a task has more than 30 entries, call it "fake" and skip it (can't/wan't fix whole datasets)
+* aggregate failure reports (there are one per job) by file name
+* require at least 3 reports for a file (make sure it was not fixed by automatic retries) and then add to the corresponding list
 
 
