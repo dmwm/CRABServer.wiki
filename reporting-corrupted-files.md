@@ -2,6 +2,8 @@ CRAB parses failed jobs stdout to identify possible input file corruption and re
 
  * NOTE: we rely on cmsRun exceptions. cmsRun does not differentiate bad file from error from storage server (local or remote), when reading remote files this is particularly annoying. When there is an error reading a remote file there is no indication of where the file was being read from, only that gloabl redirector was used. cmsRun can not parse root errors and "do different things", best it can do is to throw a generic "error while opening" or "error while reading" and print out the exception text from root.
 
+ * NOTE: there is a tension among "report a bad file" (from a single HTC job which failed), "report files which filed in multiple resubmissions of same job" and the fact that CRAB is build around collection of jobs which read same dataset (task) so that entire tasks are exposed to non-file-related read failures in case of xrootd infrastructure problems or code issues on user site.
+
 
 ## Two kind of files are reported:
  - corrupted: a FatalRoot error was raised, usually truncated files, highly reliable. Sometimes we also get "not a root file", also highly reliable
@@ -32,7 +34,7 @@ def check_corrupted_file(exitCode):
   # prepare a few line "message" with file name, error, pointers to job and post-job logs (for debugging)
   reportBadInputFile(message)
 def report(msg):
-  # write one JSON file on /eos/cms/store/temp/user/BadInputFiles with the message, but:
+  # write one JSON file on /eos/cms/store/temp/user/BadInputFiles/corrupted/new or  /eos/cms/store/temp/user/BadInputFiles/suspicious/new with the message, creating a sub-dire for each task. But:
     # skip HammerCloud jobs (yeah.. they have plenty of 8021/28, no comment)
     # keep count per CRAB task and never report more than 30 (sometimes errors are due to code, not files)
   # tech. detail: JSON file is written with gfal-copy and user proxy.
@@ -51,3 +53,13 @@ belforte@lxplus810/CRAB> acrontab -l|grep -v \#
    2. run it
    3. copy list of TruncatesFiles, SuspiciouFiles, NotRootFiles (this is empty since months) to `/eos/project/c/cmsweb/www/CRAB` from where they can be pulled even via HTTP like in [this](https://cms-docs.web.cern.ch/CRAB/TruncatedFiles.list)
 * ProcessBadFilesList.py
+pseudocode
+```python
+for problemType in ('corrupted', 'suspicious'):
+  newReportsDir = "....." + problemType
+  troubledTasks = os.listdir(newReportsDir)
+  for task in troubledTasks:
+    
+  
+
+
