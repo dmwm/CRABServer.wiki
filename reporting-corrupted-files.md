@@ -20,8 +20,8 @@ whenever a (HTC) job completes, DAGMAN running on AP (aka scheduler) runs a POST
     * if RetryJob says that job can be retried (e.g. file open/read error), job is retried up to 3 times total. If it still fails it is up to the user to try again. Some jobs are retried tens of times and eventually succeed.
 
 ### 2. RetryJob
-pseudo-code:python
-```
+pseudo-code
+```python
 if exitCode in [8020, 8021, 8022, 8028]:
                 check_corrupted_file(exitCode)
 def check_corrupted_file(exitCode):
