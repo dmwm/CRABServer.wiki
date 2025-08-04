@@ -17,7 +17,7 @@ CRAB parses failed jobs stdout to identify possible input file corruption and re
 ### 1. PostJob
 whenever a (HTC) job completes, DAGMAN running on AP (aka scheduler) runs a POST script [PostJob.py](https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/PostJob.py).
    * first action in PostJob is to examine job exit code via [RetryJob.py](https://github.com/dmwm/CRABServer/blob/master/src/python/TaskWorker/Actions/RetryJob.py)
-    * if RetryJob says that job can be retried (e.g. file open/read error), job is retried up to 3 times total. If it still fails it is up to the user to try again. Some jobs are retried tens of times and eventually succeed.
+   * if RetryJob says that job can be retried (e.g. file open/read error), job is retried up to 3 times total. If it still fails it is up to the user to try again. Some jobs are retried tens of times and eventually succeed.
 
 ### 2. RetryJob
 pseudo-code
