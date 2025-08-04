@@ -56,3 +56,8 @@ def report(msg):
 * require at least 3 reports for a file (make sure it was not fixed by automatic retries) and then add to the corresponding list
 
 
+## Improvements (Aug 2025)
+
+Aim to get rid of the crontab and replace with direct flagging of suspicious replicas in Rucio from RetryJobs. For this:
+* only report for retry number >=2 (avoid the need to request >= 3 retries). (retry number starts from 0)
+* remove the check on "no more than 30 per task" which all in all appears very rare.
