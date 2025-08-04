@@ -1,4 +1,5 @@
 CRAB parses failed jobs stdout to identify possible input file corruption and report it so that Rucio can be used to check replicas and possibly invalidate and re-transfer.
+See https://github.com/dmwm/CRABServer/issues/8773 and https://its.cern.ch/jira/browse/CMSTRANSF-1024
 
  * NOTE: we rely on cmsRun exceptions. cmsRun does not differentiate bad file from error from storage server (local or remote), when reading remote files this is particularly annoying. When there is an error reading a remote file there is no indication of where the file was being read from, only that gloabl redirector was used. cmsRun can not parse root errors and "do different things", best it can do is to throw a generic "error while opening" or "error while reading" and print out the exception text from root.
 
